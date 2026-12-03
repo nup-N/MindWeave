@@ -70,4 +70,4 @@ MindWeave 不是一整套大模型，而是一个**外挂插件**。
 
 ## 许可证
 
-待定。
+Apache License 2.0，见 [LICENSE](LICENSE)。
