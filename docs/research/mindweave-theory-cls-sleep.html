@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>MindWeave 理论基础</title>
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --surface2:#efece4; --ink:#171a1e; --muted:#5c6570; --faint:#8a929c;
+  --line:#ddd8cb; --accent:#0e6b5e; --accent-ink:#0a4f45; --amber:#9a5b12; --amber-bg:#fdf3e0;
+  --teal-bg:#e6f2ef; --rose:#9b2c2c; --rose-bg:#fdecec;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101315; --surface:#181c1f; --surface2:#1f2427; --ink:#ece9e0; --muted:#a7b0b8; --faint:#7d868f; --line:#2b3136; --accent:#3ec2ae; --accent-ink:#7eddd0; --amber:#e8a856; --amber-bg:#2b2113; --teal-bg:#142a27; --rose:#f08a8a; --rose-bg:#2e1a1a; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--accent);text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent);text-underline-offset:3px}
+button{min-height:44px}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC","STSong",serif;line-height:1.35;letter-spacing:-.01em;overflow-wrap:anywhere}
+h1{font-size:clamp(30px,6vw,52px);margin:0}
+h2{font-size:clamp(24px,4vw,32px);margin:0 0 6px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 28px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:14px}
+.lede{font-size:18px;color:var(--muted);max-width:720px;margin-top:16px;line-height:1.7}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;color:var(--muted)}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0}
+@media(max-width:640px){.legend{grid-template-columns:1fr}}
+.legend div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.dot{font-size:18px;line-height:1}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 8px}
+@media(max-width:700px){.principles{grid-template-columns:1fr}}
+.principle{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.principle b{color:var(--accent-ink)}
+.principle .num{font-family:serif;font-size:28px;color:var(--accent);line-height:1}
+.layout{display:grid;grid-template-columns:210px 1fr;gap:32px;margin-top:32px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+nav.toc{position:sticky;top:16px;align-self:start}
+@media(max-width:860px){nav.toc{position:static}}
+nav.toc a{display:flex;align-items:center;min-height:40px;padding:6px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:14px}
+nav.toc a:hover{background:var(--surface)}
+section{padding:34px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+.sec-head{margin-bottom:18px}
+.sec-head .no{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.sec-head p{color:var(--muted);max-width:700px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card.accent{border-top:3px solid var(--accent)}
+.card.amber{border-top:3px solid var(--amber)}
+.card ul{margin:8px 0 0;padding-left:18px}
+.card li{margin:6px 0}
+.callout{background:var(--teal-bg);border-radius:var(--radius);padding:18px 20px;margin:16px 0}
+.callout.amber{background:var(--amber-bg)}
+.callout p:last-child{margin-bottom:0}
+.small{font-size:13.5px;color:var(--muted)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.b-solid{background:var(--teal-bg);color:var(--accent-ink)} .b-new{background:var(--amber-bg);color:var(--amber)} .b-hyp{background:var(--rose-bg);color:var(--rose)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:block;overflow-x:auto}
+thead,tbody,tr{display:table;width:100%;table-layout:auto}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);background:var(--surface2);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+@media(max-width:640px){.stat-row{grid-template-columns:1fr}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:left}
+.stat b{font-family:serif;font-size:32px;display:block;line-height:1;color:var(--accent-ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabpanel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+pre{background:#12181a;color:#d7e8e2;border-radius:12px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.6;white-space:pre-wrap}
+@media (prefers-color-scheme: dark){pre{background:#0b0f10}}
+input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
+.pe-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.pe-result{border-radius:10px;padding:14px 16px;margin-top:10px;font-weight:600}
+.pe-low{background:var(--teal-bg)} .pe-mid{background:var(--amber-bg)} .pe-high{background:var(--rose-bg)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative}
+.step .n{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;font-size:14px}
+.flow span{background:var(--surface);border:1px solid var(--line);padding:8px 12px;border-radius:999px}
+.flow i{color:var(--faint);font-style:normal}
+.paper{padding:14px 0;border-bottom:1px solid var(--line)}
+.paper:last-child{border-bottom:none}
+.gap-star{color:var(--amber);letter-spacing:2px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13.5px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">MindWeave · 理论地基 — 2026-12-03 研究整理</div>
+  <h1>大脑不是用一个<br/>学习率学会一切的</h1>
+  <p class="lede">它用 <strong>两套互补系统 + 三层门控 + 两段睡眠</strong> 解决稳定性–可塑性困境：清醒时海马打标签，睡眠时才决定哪些进长期结构；写权限是挣来的，不是默认的；遗忘是设计，不是 bug。</p>
+  <div class="meta"><span class="pill">范围：2024–2026 最新进展 + 经典基础</span><span class="pill">性质：理论 groundwork，非产品计划</span><span class="pill">凡标小鼠 / 离体 / 预印本，不可直接外推到人</span></div>
+  <div class="legend">
+    <div><span class="dot">●</span> <strong>已确立</strong><br/><span class="small">多方法、多物种 / 多实验室重复</span></div>
+    <div><span class="dot">◐</span> <strong>新兴 / 待复现</strong><br/><span class="small">2024–2026 单篇高影响力论文，多为小鼠</span></div>
+    <div><span class="dot">○</span> <strong>假说 / 争议</strong><br/><span class="small">理论模型或证据冲突，未成定论</span></div>
+  </div>
+  <div class="principles">
+    <div class="principle"><div class="num">01</div><p><b>一次编码、两次巩固。</b>快系统当天记 episodic 细节，慢系统在数天–数月里用交错回放抽统计结构。</p></div>
+    <div class="principle"><div class="num">02</div><p><b>写权限要挣。</b>弱事件只留会衰减的标记；只有在时间窗内遇到强事件提供的 PRP，标记才能被捕获固化。</p></div>
+    <div class="principle"><div class="num">03</div><p><b>睡眠做两件相反的事。</b>NREM 高保真回放 + 选择性强化；REM 生成式重组 + 情绪脱钩；同时全局选择性下调。</p></div>
+    <div class="principle"><div class="num">04</div><p><b>保护靠三道防线。</b>齿状回模式分离、新神经元驱动的 engram 重组、皮层内近正交子空间。</p></div>
+    <div class="principle" style="grid-column:1/-1"><div class="num">05</div><p><b>提取不是只读。</b>只有中等预测误差才 destabilise 并更新记忆；无误差则稳定，大误差则另建新记忆。图式一致走快速通道，不一致走慢速海马路径。</p></div>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="目录">
+  <a href="#cls">01 · 互补学习系统 CLS</a>
+  <a href="#sleep">02 · 睡眠巩固</a>
+  <a href="#stc">03 · 突触标记与捕获</a>
+  <a href="#protect">04 · 如何保护旧知识</a>
+  <a href="#recons">05 · 再巩固与图式</a>
+  <a href="#ai">06 · 向 AI 的翻译</a>
+  <a href="#papers">07 · 关键论文</a>
+  <a href="#open">08 · 开放问题</a>
+</nav>
+
+<main>
+<!-- 01 CLS -->
+<section id="cls">
+  <div class="sec-head"><div class="no">01 — COMPLEMENTARY LEARNING SYSTEMS</div><h2>海马快记，皮层慢学</h2><p>起源：单网络快速学新 episodic 内容会灾难性遗忘旧知识（McCloskey &amp; Cohen 1989）。McClelland, McNaughton &amp; O'Reilly（1995）提出用两套系统分工解决这一 trade-off。<span class="badge b-solid">● 已确立</span></p></div>
+  <div class="grid2">
+    <div class="card accent"><h3>海马 — 快 · 索引员</h3><ul><li>一次经历即可编码</li><li>表征稀疏、conjunctive：把「人–地–时–物」绑成整体</li><li>模式分离程度高，是<strong>索引 / 指针</strong>，不是长期仓库本身</li><li>损伤海马 → 新 episodic 记忆无法形成，但旧语义记忆保留</li></ul></div>
+    <div class="card amber"><h3>新皮层 — 慢 · 统计学家</h3><ul><li>表征重叠、分布式、统计性</li><li>靠<strong>交错回放</strong>：新旧经验混合、小步多次，逐渐抽跨经验规律</li><li>避免一次写入冲掉旧结构</li><li>经典证据：Wilson &amp; McNaughton 1994 睡眠 place cell 共激活重现；Skaggs &amp; McNaughton 1996 序列回放</li></ul></div>
+  </div>
+  <div class="callout"><strong>回放是转移算子。</strong>清醒与睡眠中的海马回放把 episodic 痕迹反复「重播」给皮层，皮层在重播中做统计学习。</div>
+  <h3 style="margin-top:22px">2016 更新：CLS 不是「快慢」二字能概括的 <span class="badge b-solid">●</span></h3>
+  <p class="small">Kumaran, Hassabis &amp; McClelland, <em>Trends in Cognitive Sciences</em> 2016 — 至今仍应以此版为准。<a href="https://www.cell.com/trends/cognitive-sciences/abstract/S1364-6613(16)30043-2" target="_blank" rel="noopener">Cell 摘要 ↗</a></p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><strong>回放可目标加权</strong><p class="small">回放可被奖励 / 新奇调制，重新加权经验分布，使巩固服务于目标，而非环境频率。→ 对应回放优先级：reward / 用户反馈 / 惊奇度。</p></div>
+    <div class="step"><div class="n">2</div><strong>海马自身也能泛化</strong><p class="small">通过多个 episodic 痕迹的循环激活，海马可发现经验间链接、支持推理与泛化——泛化不是皮层的专利。</p></div>
+    <div class="step"><div class="n">3</div><strong>皮层也可以学得快</strong><p class="small">信息与已有图式一致时，新皮层学习可以很快（见 §05）。「慢」是有条件的，不是本质属性。</p></div>
+  </div>
+  <h3 style="margin-top:24px">2024–2026 的更新与挑战</h3>
+  <table><thead><tr><th>进展</th><th>内容</th><th>等级</th></tr></thead><tbody>
+    <tr><td><strong>海马内也有 CLS</strong></td><td>Schapiro 等模型：海马内两条通路分工——齿状回–CA3 三突触通路学单个 episode（稀疏、分离），内嗅皮层直达 CA1 单突触通路学统计规律。见 Kang &amp; Toyoizumi 2024。</td><td>◐ 模型 + 大鼠 CA3 验证</td></tr>
+    <tr><td><strong>生成式 CLS</strong></td><td>Spens &amp; Burgess, <em>Nature Human Behaviour</em> 2024：回放训练皮层的生成模型；记忆 = 图式预测 + 海马独特细节重构，巩固越久图式扭曲越大——这是效率特征，不是缺陷。</td><td>◐ 理论模型，待直接验证</td></tr>
+    <tr><td><strong>一系统挑战</strong></td><td>Hewson, Sloman &amp; Dubova, arXiv 2024：表征容量足够大时，单一系统也能同时学 episode 与规则；灾难性遗忘可能源于容量限制，而非过程不兼容。</td><td>○ 预印本</td></tr>
+    <tr><td><strong>元学习涌现 CLS</strong></td><td>Zhou &amp; Schapiro, CCN 2024：元学习自动学出分层学习率与稀疏度，涌现出类 CLS 分化。双时间尺度不必手工硬编码。</td><td>◐ 会议论文，ANN 实验</td></tr>
+  </tbody></table>
+  <div class="callout amber"><strong>MindWeave 推论：</strong>保留双库合理，但不要把分工做死——应设三条通路：（a）快写 episodic；（b）慢速统计蒸馏；（c）图式一致时的快速皮层直通。回放优先级应显式包含目标 / 奖励权重，而非均匀采样。<br/><span class="small">注意对冲：双系统是充分条件，不是逻辑必需——小模型上「容量换分工」可能成立，但要付出可解释性与遗忘控制的代价。</span></div>
+</section>
+
+<!-- 02 Sleep -->
+<section id="sleep">
+  <div class="sec-head"><div class="no">02 — SLEEP CONSOLIDATION</div><h2>睡眠不是休息，是第二段学习</h2><p>NREM 负责 labile 海马记忆向皮层的转移与稳定；REM 负责整合与情绪处理；两者协同而非简单分工。综述：Chen et al., <em>Dialogues in Clinical Neuroscience</em> 2027 年刊（2026-10-15 在线）<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13674668/" target="_blank" rel="noopener">PMC ↗</a></p></div>
+  <div class="tabs" role="tablist" aria-label="睡眠相位">
+    <button role="tab" aria-selected="true" data-tab="nrem">NREM · 保真回放</button>
+    <button role="tab" aria-selected="false" data-tab="rem">REM · 生成重组</button>
+    <button role="tab" aria-selected="false" data-tab="shy">SHY · 全局下调</button>
+    <button role="tab" aria-selected="false" data-tab="tmr">TMR · 线索偏置</button>
+  </div>
+  <div class="tabpanel" id="panel-nrem">
+    <h3>三重耦合是时间脚手架 <span class="badge b-solid">●</span></h3>
+    <p>慢振荡 SO（~0.5–1 Hz）gating UP state；纺锤波（~12–16 Hz）定时间窗；尖波涟漪 SWR（~80–120 Hz）嵌在纺锤波谷中。三者耦合把海马重播精确同步到皮层可塑性最高的时刻。证据：Staresina et al., <em>Nature Neuroscience</em> 2023；Hahn et al., <em>eLife</em> 2024 Bayesian meta-analysis——耦合是可靠标志，但<strong>效应量中等，且耦合相位比单纯共现更重要</strong>。</p>
+    <p><strong>回放什么：</strong>时间压缩的神经序列重激活（经典约 20 倍压缩，但 Mallory et al., <em>Science</em> 2025 发现速度谱远比这丰富）。早期偏当前 / 未来轨迹，后期偏过去经验；回放之间存在自我回避（停止后 ~3 秒内避免重复同一路径）。</p>
+    <p><strong>回放可以没有涟漪 ◐：</strong>Widloski &amp; Foster, <em>Nature Communications</em> 2025——海马可在无 SWR 时回放长序列；SWR 更像是给一部分回放「加标签」。→ MindWeave 应分离「回放（重处理）」与「标记 / 巩固触发」。</p>
+  </div>
+  <div class="tabpanel" id="panel-rem" hidden>
+    <h3>与 NREM 定性不同 <span class="badge b-new">○ / ◐</span></h3>
+    <p><strong>神经化学：</strong>高乙酰胆碱、低单胺（去甲肾上腺素 / 5-羟色胺近乎静默）；theta（6–12 Hz）同步边缘–前额–海马环路，PGO 波整合情绪与程序记忆。</p>
+    <p><strong>功能画像</strong>（综述共识方向 ●，机制 ○）：优先处理情绪记忆、抽 gist / 规则、整合进已有图式、促进程序技能自动化；并使皮层痕迹逐渐脱离海马（去情境化），从而泛化。</p>
+    <p><strong>「睡着记住、睡着忘记」</strong>（Walker 2009, SFSR）：保留内容的同时削弱情绪负荷。2024 人类证据：含 REM 的午睡增强情绪刺激泛化（Reichardt et al., <em>J Sleep Res</em> 2024）；REM 损害情绪记忆特异性回忆、增强威胁信号识别（Lerner et al. 2021）。</p>
+    <p><strong>乘法协同：</strong>2025 <em>Communications Biology</em> 指出 TMR 收益与 REM × SWS 时间的<strong>乘积</strong>相关——缺一不可。</p>
+    <p><strong>对抗 / 生成式解释 ○（假说，非定论）：</strong>Hoel, <em>Patterns</em> 2021《The overfitted brain》——梦是大脑用随机活动生成的损坏 / 分布外感官输入，防止过拟合。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8134940/" target="_blank" rel="noopener">PMC ↗</a> <span class="small">没有直接实验证明梦的内容本身提高泛化；MindWeave 把 REM 建模为「生成式重组 + 对抗压力测试」，应标注为假说驱动的设计选择。</span></p>
+  </div>
+  <div class="tabpanel" id="panel-shy" hidden>
+    <h3>突触稳态假说 SHY — 可塑性的代价 <span class="badge b-solid">● 核心强，细节争议</span></h3>
+    <p>Tononi &amp; Cirelli, <em>Neuron</em> 2014：清醒学习使全脑突触净增强（耗能、占空间、饱和可塑性、降低信噪比）；睡眠（主要是 NREM 慢波）做<strong>全局按比例下调</strong>，恢复到可持续基线。</p>
+    <div class="stat-row">
+      <div class="stat"><b>6,920</b><span class="small">de Vivo et al., <em>Science</em> 2017 用 3D 电镜重建的小鼠运动 / 感觉皮层突触数</span></div>
+      <div class="stat"><b>−18%</b><span class="small">睡眠后轴突–棘突界面（ASI）平均缩小，与大小成比例</span></div>
+      <div class="stat"><b>~80% / 20%</b><span class="small">只发生在约 80% 中小突触；最大的 20%（最稳定痕迹）被豁免。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5313037/" target="_blank" rel="noopener">PMC ↗</a></span></div>
+    </div>
+    <p><strong>2024 更新 ◐：</strong>Squarcio, Tononi &amp; Cirelli, <em>Eur J Neurosci</em> 2024——睡眠后皮层 GluA1-AMPA 标志物降低，<strong>关键依赖 NREM 而非 REM</strong>；睡眠剥夺后 5 小时恢复睡眠即足以 renormalize。<a href="https://pubmed.ncbi.nlm.nih.gov/38973508/" target="_blank" rel="noopener">PubMed ↗</a></p>
+    <p class="small"><strong>争议 / 边界 ○：</strong>SHY 与「回放强化特定突触」可调和——下调是全局按比例的，相对差异保留：被回放强化的下调得少，弱 / 无关的下调得多，信噪比反而提高（smart forgetting）。Diering et al. 2017 与 de Vivo 在「优先下调小突触还是大突触」上有分歧；人类直接证据仍有限。</p>
+    <div class="callout"><strong>MindWeave 推论：</strong>巩固夜不能只有「加强」，必须有按比例全局下调 + 豁免最强连接的一步，否则长期运行必然饱和。这是多数 AI「睡眠」实现最缺的一环。</div>
+  </div>
+  <div class="tabpanel" id="panel-tmr" hidden>
+    <h3>靶向记忆再激活 TMR — 可干预性的证明 <span class="badge b-solid">●</span></h3>
+    <p>Gervasi et al., <em>npj Science of Learning</em> 2024 综述 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11018807/" target="_blank" rel="noopener">PMC ↗</a>：学习时把内容与气味 / 声音线索绑定，睡眠中重放线索即可<strong>偏置</strong>哪些记忆被再激活；对陈述性、程序性、情绪记忆均有效；<strong>既可促进记住，也可促进遗忘</strong>（取决于方案）。</p>
+    <p>2024–2025 进展：闭环刺激（在 SO UP state / 特定纺锤波相位给线索）效果更好；个性化 TMR 对最难记忆尤其有效；TMR 是特征选择性的——增强区分性特征，同时损害类别共享特征（Siefert et al., <em>J Neurosci</em> 2024）。</p>
+    <div class="callout"><strong>MindWeave 推论：</strong>用户提示 / 待办 / 关键词可作为巩固夜的偏置信号，而非让巩固完全无监督运行。</div>
+  </div>
+
+  <h3 style="margin-top:24px">选什么：2024 年的关键突破 ◐</h3>
+  <div class="card">
+    <p><strong>Yang et al., <em>Science</em> 2024, 383:1478–1483</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11068097/" target="_blank" rel="noopener">PMC ↗</a> <span class="small">（小鼠，6 只，4,469 个 CA1 细胞）</span></p>
+    <p>清醒时奖励消费期间的 SWR 会「标记」其前后的 trial block；<strong>白天跟随 5–20 个 SWR 的事件，夜间被优先回放并巩固；几乎没有 SWR 的事件则不被巩固。</strong>这是两阶段选择：清醒 SWR 打标签 → 睡眠 SWR 巩固已标记子集——STC 在系统层面的对应物。</p>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card"><h3>不是所有 SWR 都在巩固 ◐</h3><p class="small">Robinson et al., <em>Neuron</em> 2025——只有少数<strong>大振幅 SWR</strong> 与海马–前额叶真实再激活相关，新学习后选择性增多；光遗传增强大 SWR 可让小鼠记住本会遗忘的短暂遭遇。→ 回放应有置信度 / 幅度阈值，只有高置信回放才触发权重更新。</p></div>
+    <div class="card"><h3>剪什么：巩固–重置平衡 ◐</h3><p class="small">Karaba et al., <em>Science</em> 2024——CA2 → CCK+ 篮状细胞产生 BARR，抑制 SWR 刚再激活过的同一 CA1 assembly；沉默 CCK+ 细胞则 abolish 重置并损害巩固。睡眠不只加强，还要主动「冷却」已排练够的记忆。</p></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>新旧如何不互相冲掉 — 2025 微结构 ◐</h3><p>Chang et al., <em>Nature</em> 2025, 637:1161–1169 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12107872/" target="_blank" rel="noopener">PMC ↗</a>（小鼠；人类是否有同类瞳孔微结构未证实）：NREM 内约 <strong>1 分钟周期</strong>的瞳孔振荡微结构——<strong>收缩期 SWR 主要回放新近经验，扩张期主要回放旧记忆</strong>；闭环破坏收缩期 SWR 只损害新记忆回忆。作者称这是防灾难性遗忘的「中间时间尺度」。</p><p class="small">Golden et al., bioRxiv 2025：单个 UP state 内交错回放新海马痕迹与熟悉皮层痕迹（新在 UP 边界，旧在 UP 中段），使新记忆嵌入旧皮层池而不干扰。</p></div>
+</section>
+
+<!-- 03 STC -->
+<section id="stc">
+  <div class="sec-head"><div class="no">03 — SYNAPTIC TAGGING &amp; CAPTURE</div><h2>弱事件如何获得写权限</h2><p>Frey &amp; Morris, <em>Nature</em> 1997；Redondo &amp; Morris, <em>Nat Rev Neurosci</em> 2011 formalize。机制在离体确立，在体行为学支持。<span class="badge b-solid">●</span></p></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><strong>弱刺激 → 设标记</strong><p class="small">早期 LTP（数小时内衰减）+ 在突触上设一个局部、暂时的 tag。标记本身不需蛋白质合成；设标记 ≠ 表达 LTP，两者可分离。</p></div>
+    <div class="step"><div class="n">2</div><strong>强刺激 → 供 PRP</strong><p class="small">晚期 LTP + 在同一神经元内合成可塑性相关蛋白（PRP，蛋白质与 mRNA，扩散性）。信号：多巴胺 / 去甲肾上腺素 → BDNF–mTOR → 局部蛋白质合成（双相：即刻波 + 约 3 小时后延迟波）。</p></div>
+    <div class="step"><div class="n">3</div><strong>捕获 → 持久化</strong><p class="small">PRP 到达时标记仍活跃，弱突触捕获 PRP，转为晚期 LTP。否则标记衰减，弱记忆消失。PRP 有限，邻近突触竞争，同一树突分支内优先获胜。</p></div>
+  </div>
+  <div class="callout amber"><strong>关键约束：</strong>弱与强事件必须作用于<strong>同一神经元集合 / 重叠网络</strong>——不同脑区的新奇刺激不能 rescue 海马弱记忆。设标记信号涉及谷氨酸能传递、局部 CaMKII / 肌动蛋白重组（完整分子清单未定）。抑制性可塑性同样重要：Liao et al., <em>Nature Neuroscience</em> 2024——抑制性 STDP 可解释回放为何偏离经验分布。巩固不只是「加强兴奋」，还包括「学会抑制什么」。</div>
+  <h3>时间窗：经典 vs 2025 扩展</h3>
+  <table><thead><tr><th>范式</th><th>窗口</th><th>来源 / 备注</th></tr></thead><tbody>
+    <tr><td>弱 → 强（标记先设）</td><td>标记约 1 小时内衰减（离体切片 ~90 分钟，在体更短）</td><td>Dunsmoor et al. 2022 综述</td></tr>
+    <tr><td>强 → 弱（PRP 先备）</td><td>PRP 可用约 2–3 小时</td><td>同上</td></tr>
+    <tr><td>行为学「半影」</td><td>强事件前后 <strong>30 分钟–2 小时</strong>最易被 rescue，&gt;3 小时无效</td><td>同上</td></tr>
+    <tr><td><strong>2025 扩展 ◐</strong></td><td>强 → 弱 <strong>9 小时</strong>间隔仍可 STC</td><td>Chong et al., <em>Communications Biology</em> 2025，离体海马切片；是否适用于在体 / 行为仍未知，<strong>不可直接当作 MindWeave 窗口参数</strong></td></tr>
+  </tbody></table>
+  <p class="small" style="margin-top:10px">综述：Dunsmoor, Murty, Clewett, Phelps &amp; Davachi, <em>Trends in Cognitive Sciences</em> 2022, 26:782–795 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9378568/" target="_blank" rel="noopener">PMC 全文 ↗</a>。多巴胺（D1/D5）是行为标记关键门控；蓝斑向海马的多巴胺投射（而非经典 VTA）可驱动标记效应。</p>
+  <h3 style="margin-top:20px">翻译成写权限协议（推论，非原论文主张）</h3>
+  <pre>编码时： 每个新记忆带一个 tag（强度 ∝ 新奇 / 情绪 / 预测误差），tag 按时间衰减
+强事件时：产生一份有限的 PRP 预算（巩固算力 / 写入额度）
+巩固时： 只有 tag 仍活跃 且 与强事件共享表征 / 同一簇 的弱记忆才能捕获 PRP → 固化
+         否则 tag 过期 → 进入遗忘候选
+         同一主题簇内竞争 PRP，避免无差别固化</pre>
+  <div class="callout"><strong>与普通 RAG 最本质的区别：</strong>RAG 是写时即永恒；STC 是写时只是候选，固化要另付代价。</div>
+</section>
+
+<!-- 04 Protect -->
+<section id="protect">
+  <div class="sec-head"><div class="no">04 — PATTERN SEPARATION · NEUROGENESIS · ORTHOGONAL SUBSPACES</div><h2>如何保护旧知识不被新学习冲掉</h2></div>
+  <div class="grid2">
+    <div class="card accent"><h3>齿状回模式分离 <span class="badge b-solid">●</span></h3><p>内嗅皮层 → 齿状回 DG → CA3。DG 把输入稀疏化、去相关化（sparse coding，约 <strong>2–5% 颗粒细胞活跃</strong>），使相似输入变成近正交输出；CA3 循环连接负责模式完成（由部分线索恢复整体）。</p><p class="small"><strong>2024 修正 ◐：</strong>Kang &amp; Toyoizumi, <em>Nature Communications</em> 2024, 15:647 <a href="https://toyoizumilab.riken.jp/taro/papers/kang24natcomn.pdf" target="_blank" rel="noopener">PDF ↗</a>——CA3 同时存两种编码：DG 苔藓纤维的<strong>稀疏去相关编码</strong>（保区分）与穿通通路的<strong>稠密相关编码</strong>（建概念）。人工网络双通道（HalfCorr 损失）在「区分样例 + 建立概念」上双赢。→ MindWeave 应双通道编码，只建一条会在「记准」与「泛化」之间二选一。</p></div>
+    <div class="card"><h3>成人神经发生 <span class="badge b-hyp">○ 证据最薄</span></h3><p class="small"><strong>啮齿类 ●：</strong>DG 终身产生新颗粒细胞；年轻神经元高兴奋性、高可塑性。但「增加模式分离」的经典解释受挑战——年轻神经元反而产生更重叠编码，功能可能是「降干扰」而非「增分离」。</p><p class="small"><strong>人类 ○ 争议未终结：</strong>否定方 Sorrells et al. 2018 / Paredes et al. 2018（成人 DG 几乎无 DCX+ 年轻神经元，且 DCX 非新生特有标志）；肯定方 Boldrini et al. 2018、Spalding et al. 2013（¹⁴C 测年）；<strong>Dumitru et al., <em>Science</em> 2025</strong> 在 0–78 岁人脑中鉴定出增殖祖细胞，证实存在，但个体差异巨大。2026 综述认为汇聚证据支持低水平终身神经发生，速率远低于啮齿类。</p><p class="small"><strong>关键保留：</strong>即使存在，其对认知的因果贡献仍未知。MindWeave 只能把它当<strong>工程类比</strong>（定期加入新容量单元），不能当已证实的人类机制背书。另：Ko et al. 2025 发现神经发生驱动 engram 重组与 gist 化，可能是主动遗忘 / 泛化机制。</p></div>
+  </div>
+  <div class="card" style="margin-top:14px;border-top:3px solid var(--accent)"><h3>正交 / 近正交图式子空间 — 2026 灵长类证据 ◐（最新、最相关）</h3>
+  <p>Tian et al., <em>Nature Communications</em> 2026（2026-01-29 在线）<a href="http://nature.com/articles/s41467-026-68692-x" target="_blank" rel="noopener">Nature ↗</a>：3 只雄性猕猴学视觉–运动映射任务，记录背外侧前运动皮层 PMd 数百神经元。</p>
+  <ul><li><strong>图式的神经相关物（NCS）只存在于决策子空间</strong>，不在刺激子空间；新任务学得比第一个快，重访更快，复用越强学得越快。</li><li><strong>决策子空间与刺激子空间近正交</strong>，使稳定知识与任务独特变化互不干扰。</li><li>相反任务（Reverse-A，同一图片要求相反按键）学得更慢——与旧图式冲突的新规则反而受拖累。</li></ul>
+  <p class="small"><strong>局限：</strong>单脑区（PMd）、单任务族、n=3 只猴；「近正交」是群体几何描述，不是因果操纵证明。</p>
+  <div class="callout" style="margin-bottom:0"><strong>可借用的原理：</strong>把稳定图式（决策 / 策略子空间）与易变细节（刺激 / 表层子空间）投影到近正交方向；新学习只在刺激子空间大步更新、在决策子空间做流形内微扰；冲突任务检测为「反图式」，走慢速重学而非强行复用。</div></div>
+</section>
+
+<!-- 05 Reconsolidation -->
+<section id="recons">
+  <div class="sec-head"><div class="no">05 — RECONSOLIDATION &amp; SYSTEMS CONSOLIDATION</div><h2>提取何时更新，何时保持稳定</h2><p>Nader, Schafe &amp; LeDoux, <em>Nature</em> 2000, 406:722–726：已巩固的恐惧记忆被提取后回到不稳定、蛋白质合成依赖的状态；提取后注射 anisomycin 可抹除，不提取则无影响。<strong>记忆不是 write-once，每次提取都可能重写。</strong><span class="badge b-solid">●</span></p></div>
+
+  <div class="pe-box">
+    <h3>试一试：预测误差决定记忆命运（倒 U 形）</h3>
+    <p class="small">模型来自 Groves et al., <em>Trends in Neurosciences</em> 2025, 48:865–876 <a href="https://pubmed.ncbi.nlm.nih.gov/41047330/" target="_blank" rel="noopener">PubMed ↗</a> 与 O'Neill &amp; Winters, <em>Neuroscience</em> 2026 <a href="https://pubmed.ncbi.nlm.nih.gov/41412371/" target="_blank" rel="noopener">PubMed ↗</a>：海马向蓝斑报告惊奇，LC 信号编码 PE 大小。拖动滑杆看三分支。</p>
+    <label for="peRange" style="font-weight:700;font-size:14px">预测误差 PE — 从「完全符合预期」到「完全出乎意料」</label>
+    <input type="range" id="peRange" min="0" max="100" value="45"/>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>无 / 微小 PE</span><span>中等 PE</span><span>大 PE</span></div>
+    <div class="pe-result pe-mid" id="peResult">中等 PE → destabilise，进入再巩固窗口（约提取后 ~6 小时），可被编辑；需蛋白质降解 + 再合成两步。</div>
+    <p class="small" style="margin-top:12px"><strong>边界条件 ●：</strong>记忆越老、越强、训练越密集，越难 destabilise。多巴胺可克服边界：D1 拮抗阻断 destabilise，激动剂可使抗 destabilise 的旧记忆进入可更新状态。提取时长也决定走向：短暂重暴露（约 3 分钟，恐惧条件反射）触发再巩固，长时间（约 30 分钟）触发<strong>消退</strong>（新建抑制性记忆）而非更新——两者不可混淆。人类证据：Sinclair &amp; Barense 2018 <a href="https://sinclairlab.rice.edu/publications/48160.pdf" target="_blank" rel="noopener">PDF ↗</a>——不完整提醒 + 惊奇使记忆易受干扰，效应时间依赖。</p>
+  </div>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><h3>系统巩固正在被改写 ◐</h3><p class="small">经典标准模型：记忆随时间从海马依赖转为皮层依赖。转化 / 多重痕迹理论：不是「搬家」，而是转化——细节丢失，gist 保留。</p><p class="small"><strong>Ko, Rong, Ramsaran et al., <em>Nature</em> 2025, 643:735–743</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/40369077/" target="_blank" rel="noopener">PubMed ↗</a>（小鼠情境恐惧）：系统巩固<strong>不只转移，还重组海马 engram 自身</strong>——engram 神经元变得「滥交」，在不匹配的相关情境中也被激活；重组<strong>依赖神经发生</strong>：消除 → 保持精确、阻止重组；促进 → 加速 gist 出现。远程回忆招募的是<strong>新的</strong> engram 集合，而非原始集合。→ 更新应建新版本 + 保留旧版本，而非原地覆盖。</p><p class="small">与 Spens &amp; Burgess 2024、Bavassi et al. 2024 SIT 模型一致：新记忆先分离，反复再激活后变整合。</p></div>
+    <div class="card"><h3>图式一致 vs 不一致：两条速度 <span class="badge b-solid">●</span></h3><p class="small"><strong>Tse et al., <em>Science</em> 2007 / 2011</strong>（大鼠）：已有图式时，新信息可在 <strong>48 小时内</strong>快速同化进新皮层（mPFC）；无图式时需缓慢海马巩固。人类：van Kesteren et al., <em>Scientific Reports</em> 2023——图式一致巩固更快，vmPFC–海马连接预测方式因一致性而异，mPFC 起门控作用。Guttesen et al., <em>J Neurosci</em> 2025：SO–纺锤波耦合预测图式增益。</p><p class="small"><strong>SLIMM 模型</strong>（<em>Phil Trans R Soc B</em> 2024）：高共振 → VTA 多巴胺通路，mPFC 激活、海马只存 delta、皮层直接更新、数小时内巩固；低共振 → LC 去甲肾上腺素通路，海马存完整 episode、需多日巩固。<em>该双通路的神经调质细节是模型提案，非定论</em>，但「共振连续谱 + 快速通道」有行为与影像支持。</p></div>
+  </div>
+  <h3 style="margin-top:20px">再巩固协议（MindWeave 推论）</h3>
+  <pre>检索时计算预测误差 PE = 新信息与 stored 记忆的失配度
+  PE &lt; θ_low        → 只读，不开写窗口
+  θ_low ≤ PE &lt; θ_high → 开再巩固窗口（~数小时），原地更新 + 保留旧版本
+  PE ≥ θ_high       → 不更新旧记忆，新建独立条目（避免污染）
+  记忆越老 / 越强 → θ_low 越高；显著性信号可临时降低阈值
+  图式一致度高 → 快速通道（少次回放、直接更新语义层，只存 delta）
+  图式不一致   → 慢速通道（多次交错回放、保持 episodic 完整）</pre>
+</section>
+
+<!-- 06 AI -->
+<section id="ai">
+  <div class="sec-head"><div class="no">06 — TRANSLATION TO AI</div><h2>已建成什么，缺什么</h2><p>一句话：AI 已建成「回放」与「双速」，但还没建成<strong>门控</strong>（谁配被写）、<strong>相位</strong>（NREM 与 REM 做不同的事）、<strong>下调</strong>（谁该被削弱）与<strong>路由</strong>（图式一致走快车、不一致走慢车）。MindWeave 的理论独特性应落在后四者。</p></div>
+  <table><thead><tr><th>机制</th><th>AI 对应物</th><th>状态</th></tr></thead><tbody>
+    <tr><td>经验回放</td><td>DQN 式 replay buffer；持续预训练混旧数据</td><td>● 最成熟。Ibrahim et al. 2024：<strong>5% 回放 + 学习率重暖 / 再衰减</strong>即可在 405M 与 10B 上匹配全量重训；Abbes et al. 2025：25% 回放比同算力换更大模型更划算，50% 则不划算。回放是「买保留」，不是免费的</td></tr>
+    <tr><td>双速学习</td><td>快 episodic 缓存 + 慢参数更新；LoRA、记忆层</td><td>◐ 普遍但粗糙。多数 agent 记忆仍是「RAG 外挂 + 冻结权重」，检索 ≠ 学习</td></tr>
+    <tr><td>生成式回放 / 做梦</td><td>Generative replay、Dreamer 世界模型</td><td>◐ RL 中成熟（Dreamer / V3 用 latent 世界模型做想象 rollout），LLM 个人记忆中基本没有</td></tr>
+    <tr><td>TTT 测试时训练</td><td>TTT layers、TTT-NN</td><td>◐ Sun et al. 2024：隐状态本身是学习器，125M–1.3B 匹配 / 超越 Transformer 与 Mamba。<a href="https://arxiv.org/abs/2407.04620v1" target="_blank" rel="noopener">arXiv ↗</a> Hardt &amp; Sun, ICLR 2024：每输入检索 20 近邻、微调 1 步即大幅改善。但 TTT 是<strong>在线、无门控</strong>更新——没有 tag / PRP、没有睡眠相、没有下调</td></tr>
+    <tr><td>事件分割 + 惊奇</td><td>EM-LLM（ICLR 2025）</td><td>◐ 贝叶斯惊奇切分 + 两阶段检索，LongBench / Infinity-Bench 超 InfLLM，可检索 1,000 万 token，无需微调</td></tr>
+    <tr><td>睡眠防遗忘（ANN）</td><td>无监督睡眠回放 + Hebbian</td><td>◐ <em>Nature Communications</em> 2022：随机激活 + 局部 Hebbian 显著减少灾难性遗忘，与 Golden 2025 生物交错回放互相印证</td></tr>
+    <tr><td>记忆管理操作</td><td>Generative Agents 式 ADD / UPDATE / DELETE + 评分</td><td>● 工业事实标准，但写策略是提示工程，不是学习；仍缺预测误差门控</td></tr>
+  </tbody></table>
+
+  <h3 style="margin-top:22px">三个较完整的「睡眠 AI」原型 — 证据等级务必看清</h3>
+  <div class="grid2">
+    <div class="card"><h3>WSCL ◐</h3><p class="small">Sorrenti et al., arXiv:2401.08623 <a href="https://arxiv.org/html/2401.08623v1" target="_blank" rel="noopener">arXiv ↗</a>：清醒相动态冻结 + 短期 episodic 缓存；睡眠相分 NREM（回放、巩固、强化重要 / 削弱不重要连接）与 REM（接触未见过的真实感官经验探索特征空间）。在 CIFAR-10 / Tiny-ImageNet / FG-ImageNet 持续视觉分类上优于基线。<strong>局限：</strong>视觉分类，未涉及语言 / 个人记忆；REM 是「未见过的真实样本」，不是生成式重组。</p></div>
+    <div class="card"><h3>LatentEvolve ○</h3><p class="small">EMNLP 2026，CLS 启发：冻结主干 LLM，白天 episodic 动量迁移 + 每 200 个查询一次夜间回放，把高置信轨迹蒸馏进轻量 latent weaver（Qwen-2.5-1.5B）。来源为会议论文笔记 <a href="https://en.papernotes.org/EMNLP2026/llm_agent/latentevolve_self_evolving_test_time_scaling_in_llms_via_latent_trajector/" target="_blank" rel="noopener">papernotes ↗</a>，<strong>未读原始论文全文，细节以原文为准</strong>。</p></div>
+    <div class="card" style="grid-column:1/-1"><h3>Sleeping LLM ○ 预印本、未同行评审</h3><p class="small">Zenodo 预印本 <a href="https://zenodo.org/records/18778766/files/4-Sleeping-LLM.pdf?download=1" target="_blank" rel="noopener">PDF ↗</a>：MEMIT 清醒即时注入，SWS 用 per-fact LoRA 逐条巩固，REM 用合成多事实对话修复分布损伤；作者自报 3B 上 REM 把 SWS 导致的困惑度上升削减 88%（+1.6% → +0.2%），8B 上单周期 80%、双周期 95% 巩固率；同时自报三个负结果：对齐税门控零通过、8B 上 REM 略升困惑度、困惑度随规模非单调。<strong>数字不可直接采信为产品指标</strong>，但「双相优于单相」的方向与生物学一致。</p></div>
+  </div>
+
+  <h3 style="margin-top:24px">缺口清单 — ★ 越多越关键</h3>
+  <table><thead><tr><th>缺口</th><th>生物机制</th><th>AI 现状 → 需设计</th></tr></thead><tbody>
+    <tr><td><span class="gap-star">★★★</span></td><td><strong>STC 门控</strong>（§03）</td><td>无。写入即时、无预算。→ tag（带衰减候选标记）、PRP 预算池、同簇竞争、强事件触发发放；弱记忆过期自动进遗忘候选</td></tr>
+    <tr><td><span class="gap-star">★★★</span></td><td><strong>PE 门控再巩固</strong>（§05）</td><td>无。Agent 多为提示驱动 UPDATE / DELETE，无 PE、无阈值。→ 检索时显式算 PE，三分支路由，旧版本保留</td></tr>
+    <tr><td><span class="gap-star">★★★</span></td><td><strong>SHY 选择性下调</strong>（§02）</td><td>只有 weight decay / 剪枝 / LoRA 合并等粗糙对应物。→ 巩固夜最后一步做强度成比例收缩，豁免高置信连接；设「冷却」相防强记忆垄断检索</td></tr>
+    <tr><td><span class="gap-star">★★★</span></td><td><strong>REM 生成式重组</strong>（§02）</td><td>只有 RL 世界模型与数据增强。→ REM 相做记忆重组 / 拼接 / 损坏变体训练，目标是泛化与去情境化，并设情绪标签独立通道</td></tr>
+    <tr><td><span class="gap-star">★★</span></td><td><strong>近正交子空间</strong>（§04）</td><td>EWC 与正交梯度存在，但按功能域划分、只在决策子空间复用图式未见于 LLM 个人记忆。→ 策略 / 偏好与事实 / 细节投影到近正交子空间</td></tr>
+    <tr><td><span class="gap-star">★★</span></td><td><strong>新 / 旧微结构交错</strong>（§02）</td><td>回放比例是全局超参（5–25%），无时序结构、无幅度阈值。→ 单次巩固内分亚相（新→旧→新），设回放置信度阈值</td></tr>
+    <tr><td><span class="gap-star">★★</span></td><td><strong>图式共振路由 + delta</strong>（§05）</td><td>RAG 一视同仁。→ 写入时算 schema resonance，高共振直接更新语义 + 只存 delta，低共振存完整 episode</td></tr>
+    <tr><td><span class="gap-star">★★</span></td><td><strong>双通道编码</strong>（§04）</td><td>单一 embedding 既要区分又要泛化。→ 去相关通道 + 相关通道并存，检索时按任务选通道</td></tr>
+    <tr><td><span class="gap-star">★</span></td><td>TMR 线索偏置 · Engram gist 化 · 抑制性学习 · 可塑性丧失</td><td>巩固无外部偏置信号；embedding 静态；回放只做正例；Dohare et al., <em>Nature</em> 2024 证明持续学习会逐渐丧失可塑性——长期在线更新必须显式监控并恢复可塑性</td></tr>
+  </tbody></table>
+  <div class="callout"><strong>完整的巩固夜应该是：</strong><div class="flow"><span>清醒打标签</span><i>→</i><span>睡眠选拔</span><i>→</i><span>NREM 保真</span><i>+</i><span>REM 生成</span><i>→</i><span>选择性下调 / 剪枝</span><i>→</i><span>PE 门控再巩固</span></div><p class="small" style="margin:0">只做「快写缓存 + 慢速微调」缺的正是中间这几步。</p></div>
+</section>
+
+<!-- 07 Papers -->
+<section id="papers">
+  <div class="sec-head"><div class="no">07 — KEY PAPERS</div><h2>关键论文速查</h2><p>按证据等级筛选。无链接的为经典论文，报告未附链接，此处不补造。</p></div>
+  <div class="tabs" id="paperFilters">
+    <button data-f="all" aria-selected="true">全部</button>
+    <button data-f="solid" aria-selected="false">● 已确立</button>
+    <button data-f="new" aria-selected="false">◐ 新兴</button>
+    <button data-f="hyp" aria-selected="false">○ 假说 / 预印本</button>
+  </div>
+  <div id="paperList">
+    <div class="paper" data-level="solid"><strong>McClelland, McNaughton &amp; O'Reilly (1995)</strong> <em>Psychol Rev</em> 102:419–457 ● — CLS 奠基：海马快记 episode、新皮层慢抽结构、回放交错防遗忘</div>
+    <div class="paper" data-level="solid"><strong>Kumaran, Hassabis &amp; McClelland (2016)</strong> <em>TiCS</em> ● — 回放可目标加权；海马可泛化；图式一致时皮层可快学 <a href="https://www.cell.com/trends/cognitive-sciences/abstract/S1364-6613(16)30043-2" target="_blank" rel="noopener">↗</a></div>
+    <div class="paper" data-level="new"><strong>Spens &amp; Burgess (2024)</strong> <em>Nat Hum Behav</em> 8:526–543 ◐ — 记忆 = 图式预测 + 海马独特细节；巩固越久图式扭曲越大</div>
+    <div class="paper" data-level="new"><strong>Ko et al. (2025)</strong> <em>Nature</em> 643:735–743 ◐ — 系统巩固重组海马 engram 自身，依赖神经发生，精确 → gist <a href="https://pubmed.ncbi.nlm.nih.gov/40369077/" target="_blank" rel="noopener">↗</a></div>
+    <div class="paper" data-level="hyp"><strong>Hewson et al. (2024)</strong> arXiv:2407.05884 ○ — 容量足够时单系统亦可兼顾 episode 与规则 <a href="https://pure.manchester.ac.uk/ws/files/328492735/2407.05884v1.pdf" target="_blank" rel="noopener">↗</a></div>
+    <div class="paper" data-level="solid"><strong>Tononi &amp; Cirelli (2014)</strong> <em>Neuron</em> 81:12–34 ● — SHY 综述：清醒净增强、睡眠全局下调</div>
+    <div class="paper" data-level="solid"><strong>de Vivo et al. (2017)</strong> <em>Science</em> 355:507–510 ● — 6,920 突触，睡眠后 ASI −18%，最大者豁免 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5313037/" target="_blank" rel="noopener">↗</a></div>
+    <div class="paper" data-level="new"><strong>Yang et al. (2024)</strong> <em>Science</em> 383:1478–1483 ◐ — 清醒 SWR 标记，睡眠 SWR 优先回放被标记者 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11068097/" target="_blank" rel="noopener">↗</a></div>
+    <div class="paper" data-level="new"><strong>Chang et al. (2025)</strong> <em>Nature</em> 637:1161–1169 ◐ — NREM 瞳孔微结构分离新 / 旧回放 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12107872/" target="_blank" rel="noopener">↗</a></div>
+    <div class="paper" data-level="hyp"><strong>Hoel (2021)</strong> <em>Patterns</em> 2:100244 ○ — 梦 = 损坏 / 分布外样本防过拟合（假说）<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8134940/" target="_blank" rel="noopener">↗</a></div>
+    <div class="paper" data-level="solid"><strong>Frey &amp; Morris (1997)</strong> <em>Nature</em> 385:533–536 ● — STC 奠基：弱刺激设 tag，强刺激供 PRP</div>
+    <div class="paper" data-level="solid"><strong>Dunsmoor et al. (2022)</strong> <em>TiCS</em> 26:782–795 ● — 行为标记：弱记忆在强事件前后 30 min–2 h 被 rescue <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9378568/" target="_blank" rel="noopener">↗</a></div>
+    <div class="paper" data-level="new"><strong>Chong et al. (2025)</strong> <em>Commun Biol</em> ◐ — 强 → 弱 9 h 间隔仍可 STC（离体切片）· doi:10.1038/s42003-025-07998-w</div>
+    <div class="paper" data-level="new"><strong>Kang &amp; Toyoizumi (2024)</strong> <em>Nat Commun</em> 15:647 ◐ — CA3 双编码：稀疏保区分、稠密建概念 <a href="https://toyoizumilab.riken.jp/taro/papers/kang24natcomn.pdf" target="_blank" rel="noopener">↗</a></div>
+    <div class="paper" data-level="new"><strong>Tian et al. (2026)</strong> <em>Nat Commun</em> 17 ◐ — 图式只在决策子空间、与刺激子空间近正交 <a href="http://nature.com/articles/s41467-026-68692-x" target="_blank" rel="noopener">↗</a></div>
+    <div class="paper" data-level="new"><strong>Dumitru et al. (2025)</strong> <em>Science</em> ◐ — 成人 DG 存在增殖祖细胞，个体差异大 · doi:10.1126/science.adu9575</div>
+    <div class="paper" data-level="solid"><strong>Nader, Schafe &amp; LeDoux (2000)</strong> <em>Nature</em> 406:722–726 ● — 提取后记忆回不稳定态，需蛋白质合成再稳定</div>
+    <div class="paper" data-level="new"><strong>Groves et al. (2025)</strong> <em>Trends Neurosci</em> 48:865–876 ◐ — 小 PE 编辑旧记忆、大 PE 建新记忆 <a href="https://pubmed.ncbi.nlm.nih.gov/41047330/" target="_blank" rel="noopener">↗</a></div>
+    <div class="paper" data-level="new"><strong>O'Neill &amp; Winters (2026)</strong> <em>Neuroscience</em> 594:31–41 ◐ — 多巴胺克服再巩固边界条件 <a href="https://pubmed.ncbi.nlm.nih.gov/41412371/" target="_blank" rel="noopener">↗</a></div>
+    <div class="paper" data-level="new"><strong>Sorrenti et al. — WSCL (2024)</strong> arXiv:2401.08623 ◐ — 清醒冻结 + NREM 回放 + REM 做梦 <a href="https://arxiv.org/html/2401.08623v1" target="_blank" rel="noopener">↗</a></div>
+    <div class="paper" data-level="new"><strong>Sun et al. — TTT (2024)</strong> arXiv:2407.04620 ◐ — 隐状态即学习器，测试时自监督更新 <a href="https://arxiv.org/abs/2407.04620v1" target="_blank" rel="noopener">↗</a></div>
+    <div class="paper" data-level="hyp"><strong>Sleeping LLM (2025–2026)</strong> Zenodo 预印本 ○ — MEMIT + SWS LoRA + REM 合成对话 <a href="https://zenodo.org/records/18778766/files/4-Sleeping-LLM.pdf?download=1" target="_blank" rel="noopener">↗</a></div>
+  </div>
+</section>
+
+<!-- 08 Open -->
+<section id="open">
+  <div class="sec-head"><div class="no">08 — OPEN QUESTIONS</div><h2>未能核实与开放问题</h2><p>以下问题在报告中被明确标为未解决。把它们写在明处，是为了不把类比当事实用。</p></div>
+  <ol style="padding-left:20px">
+    <li style="margin:10px 0"><strong>人类成人神经发生的因果作用：</strong>2025 <em>Science</em> 证实祖细胞存在，但有多少、是否影响记忆精度 / 泛化仍未知。只能作工程类比。</li>
+    <li style="margin:10px 0"><strong>STC 9 小时窗口的在体意义：</strong>Chong et al. 2025 是离体切片强 → 弱范式；在体行为窗口是否同样延长、弱 → 强方向是否也延长，均未证实。</li>
+    <li style="margin:10px 0"><strong>REM 生成式假说的直接证据：</strong>Hoel 过拟合假说无直接实验验证；REM 情绪脱钩与 gist 抽取在人类多为相关性证据。</li>
+    <li style="margin:10px 0"><strong>SHY 的人类直接证据与小 / 大突触之争：</strong>de Vivo 与 Diering (2017) 细节不一致；人类数据多为间接标志物。</li>
+    <li style="margin:10px 0"><strong>Tian et al. 2026 的普适性：</strong>n=3 猕猴、单脑区 PMd、单任务族；近正交子空间是否普遍存在于语义 / 情景皮层、是否可因果操纵，均未证实。</li>
+    <li style="margin:10px 0"><strong>AI 原型的可复现性：</strong>Sleeping LLM 为预印本、LatentEvolve 本次只读到会议笔记未读全文、WSCL 只在视觉分类上验证；三者数字不可直接作为性能预期。</li>
+    <li style="margin:10px 0"><strong>「无人实现」的边界：</strong>缺口清单基于公开检索，只能说在公开文献与主流 agent 记忆系统中未见成熟实现，不能证明全世界无人实现；若发现反例应更新清单。</li>
+    <li style="margin:10px 0"><strong>本轮未覆盖：</strong>星形胶质细胞与睡眠巩固、昼夜节律对再巩固窗口的影响、情绪效价在 TMR 中的不对称性细节——检索中出现但未及深入核实，列为后续可选补充。</li>
+  </ol>
+  <div class="callout amber"><strong>更正记录（报告自带）：</strong>Chen et al. 睡眠 EEG 综述初稿误作 2026 年《J Integr Neurosci》，经 PubMed 核实为 <em>Dialogues in Clinical Neuroscience</em> 2027 年刊（2026-10-15 在线）；Sinclair &amp; Barense 误作 2025 年，核实为 2018 年 <em>Learning &amp; Memory</em> 25(8):369–381。本页已按修正版呈现。</div>
+</section>
+
+<footer>
+  <p>研究日期 2026-12-03 · 证据等级：● 已确立（多方法重复）｜ ◐ 新兴 / 待复现（2024–2026，多为动物）｜ ○ 假说 / 争议 / 预印本。文中标「推论」处为从脑机制到 MindWeave 的映射建议，不是原始论文的主张。所有外链均为报告中已核实的来源。</p>
+</footer>
+</main>
+</div>
+</div>
+<script>
+(function(){
+  // Sleep tabs
+  var tabs=document.querySelectorAll('[data-tab]');
+  tabs.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      tabs.forEach(function(b){b.setAttribute('aria-selected','false')});
+      btn.setAttribute('aria-selected','true');
+      ['nrem','rem','shy','tmr'].forEach(function(k){
+        var p=document.getElementById('panel-'+k);
+        if(p) p.hidden = (k!==btn.getAttribute('data-tab'));
+      });
+    });
+  });
+  // PE slider
+  var range=document.getElementById('peRange'), out=document.getElementById('peResult');
+  function upd(){
+    var v=+range.value;
+    out.className='pe-result '+(v<33?'pe-low':v<68?'pe-mid':'pe-high');
+    if(v<33) out.textContent='无 / 微小 PE → 简单提取，记忆保持稳定，只读不开写窗口。海马–蓝斑环路判定：没有需要更新的东西。';
+    else if(v<68) out.textContent='中等 PE → destabilise，进入再巩固窗口（约提取后 ~6 小时），可被编辑；需蛋白质降解 + 再合成两步。更新时保留旧版本。';
+    else out.textContent='大 PE → 不编辑旧记忆，另建新 episodic 记忆。惊奇太大被当作全新事件，强行改旧记忆只会污染它。';
+  }
+  if(range){ range.addEventListener('input',upd); upd(); }
+  // Paper filter
+  var fbtns=document.querySelectorAll('#paperFilters button');
+  var papers=document.querySelectorAll('#paperList .paper');
+  fbtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      fbtns.forEach(function(b){b.setAttribute('aria-selected','false')});
+      btn.setAttribute('aria-selected','true');
+      var f=btn.getAttribute('data-f');
+      papers.forEach(function(p){ p.style.display=(f==='all'||p.getAttribute('data-level')===f)?'':'none'; });
+    });
+  });
+})();
+</script>
+</body>
+</html>

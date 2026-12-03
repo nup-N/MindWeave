@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>性格与记忆的脑科学</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+    </style>
+    <style>
+      :root {
+        --bg: #f3f5f1;
+        --surface: #ffffff;
+        --surface-2: #e9ede6;
+        --ink: #1b2420;
+        --ink-soft: #43514a;
+        --ink-faint: #6d7a72;
+        --line: #d3d9d0;
+        --accent: #0d6e5f;
+        --accent-ink: #ffffff;
+        --accent-soft: #dcebe4;
+        --rust: #a34d1d;
+        --rust-soft: #f3e3d5;
+        --gold: #8a6d1a;
+        --gold-soft: #efe6c8;
+        --neg: #b3372f;
+        --pos: #0d6e5f;
+        --radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10140f;
+          --surface: #1a201a;
+          --surface-2: #232a23;
+          --ink: #e7ece5;
+          --ink-soft: #b6c0b4;
+          --ink-faint: #8b968a;
+          --line: #333d33;
+          --accent: #45c2a8;
+          --accent-ink: #0c1712;
+          --accent-soft: #1d332b;
+          --rust: #e08a52;
+          --rust-soft: #3a2a1e;
+          --gold: #d3b34e;
+          --gold-soft: #37321c;
+          --neg: #e06a5f;
+          --pos: #45c2a8;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 16.5px;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Noto Serif SC", "Songti SC", serif; line-height: 1.35; }
+      a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Lead ---------- */
+      .lead { padding: 44px 0 8px; }
+      .lead .q-label {
+        font-size: 13px; letter-spacing: .18em; color: var(--accent);
+        font-weight: 700; margin: 0 0 14px;
+      }
+      .lead h1 { font-size: clamp(30px, 6vw, 46px); font-weight: 900; margin: 0 0 18px; }
+      .lead .answer {
+        font-size: clamp(18px, 3.4vw, 21px); line-height: 1.8; color: var(--ink);
+        border-left: 3px solid var(--accent); padding-left: 18px; margin: 0 0 10px;
+      }
+      .lead .answer strong { color: var(--accent); }
+      .lead .sub { color: var(--ink-soft); margin: 14px 0 0; font-size: 15px; }
+      .stat-row {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 30px 0 6px;
+      }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 16px 16px 12px;
+      }
+      .stat .num { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: clamp(24px, 4.6vw, 34px); line-height: 1.1; color: var(--ink); }
+      .stat .num em { font-style: normal; color: var(--accent); }
+      .stat .cap { font-size: 13px; color: var(--ink-soft); line-height: 1.55; margin-top: 6px; }
+      @media (max-width: 620px) { .stat-row { grid-template-columns: 1fr; } }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 56px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+      .sec-no {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--accent);
+        border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px; white-space: nowrap;
+      }
+      h2 { font-size: clamp(23px, 4.4vw, 30px); font-weight: 900; margin: 0; }
+      .sec-intro { color: var(--ink-soft); margin: 10px 0 20px; }
+      h3 { font-size: 19px; font-weight: 700; margin: 30px 0 10px; }
+      p { margin: 0 0 14px; }
+      ul.tight { margin: 0 0 14px; padding-left: 22px; }
+      ul.tight li { margin-bottom: 8px; }
+      .small { font-size: 13.5px; color: var(--ink-faint); }
+
+      /* evidence tags */
+      .tag {
+        display: inline-block; font-size: 12px; font-weight: 700; line-height: 1;
+        padding: 4px 8px; border-radius: 5px; vertical-align: 2px; white-space: nowrap;
+      }
+      .tag-established { background: var(--accent-soft); color: var(--accent); }
+      .tag-new { background: var(--gold-soft); color: var(--gold); }
+      .tag-theory { background: var(--rust-soft); color: var(--rust); }
+
+      .keyline {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px 20px; margin: 18px 0;
+      }
+      .keyline p:last-child { margin-bottom: 0; }
+
+      /* ---------- Big Five explorer ---------- */
+      .trait-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
+      .trait-btn {
+        font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+        padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink-soft);
+      }
+      .trait-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .trait-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .trait-panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px 22px 10px;
+      }
+      .trait-panel h3 { margin-top: 0; font-size: 21px; }
+      .trait-panel h3 .en { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-faint); font-weight: 400; margin-left: 8px; }
+      .verdict-line { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+      .verdict-line .dir-neg { color: var(--neg); }
+      .verdict-line .dir-pos { color: var(--pos); }
+      .verdict-line .dir-mix { color: var(--gold); }
+      .trait-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; }
+      @media (max-width: 620px) { .trait-grid { grid-template-columns: 1fr; } }
+      .trait-grid h4 { font-size: 13px; letter-spacing: .08em; color: var(--ink-faint); margin: 12px 0 4px; font-weight: 700; }
+      .trait-grid p { font-size: 15px; margin-bottom: 10px; }
+
+      /* ---------- Stage cards ---------- */
+      .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+      @media (max-width: 700px) { .stages { grid-template-columns: 1fr; } }
+      .stage {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+      }
+      .stage .stage-no { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--accent); font-weight: 500; }
+      .stage h4 { font-family: "Noto Serif SC", serif; font-size: 18px; margin: 4px 0 8px; }
+      .stage p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 10px; }
+      .stage p:last-child { margin-bottom: 0; }
+
+      /* ---------- Loop diagram ---------- */
+      .loop { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin: 20px 0 8px; }
+      .loop-node {
+        flex: 1 1 120px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 12px 14px; text-align: center;
+      }
+      .loop-node .t { font-weight: 700; font-size: 15px; display: block; }
+      .loop-node .d { font-size: 12.5px; color: var(--ink-faint); line-height: 1.5; display: block; margin-top: 2px; }
+      .loop-arrow { align-self: center; color: var(--accent); font-size: 18px; padding: 0 5px; font-weight: 700; }
+      .loop-back {
+        border: 1.5px dashed var(--accent); border-radius: var(--radius); padding: 12px 16px;
+        margin-top: 12px; font-size: 14.5px; color: var(--ink-soft); background: var(--accent-soft);
+      }
+      .loop-back strong { color: var(--ink); }
+      @media (max-width: 620px) {
+        .loop { flex-direction: column; }
+        .loop-arrow { transform: rotate(90deg); padding: 2px 0; align-self: center; }
+      }
+
+      /* ---------- Chart ---------- */
+      .chart-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px 14px; margin: 18px 0; }
+      .chart-box h4 { font-family: "Noto Serif SC", serif; margin: 0 0 4px; font-size: 17px; }
+      .chart-box .chart-note { font-size: 13px; color: var(--ink-faint); margin: 0 0 14px; }
+      .chart-box svg { width: 100%; height: auto; display: block; }
+      .chart-box svg text { font-family: "Noto Sans SC", sans-serif; }
+
+      /* ---------- Brain table ---------- */
+      .brain-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      .brain-table th, .brain-table td { text-align: left; padding: 13px 16px; vertical-align: top; font-size: 14.5px; border-bottom: 1px solid var(--line); }
+      .brain-table th { background: var(--surface-2); font-size: 13px; letter-spacing: .06em; color: var(--ink-soft); }
+      .brain-table tr:last-child td { border-bottom: none; }
+      .brain-table td:first-child { font-weight: 700; white-space: nowrap; }
+      .brain-table .rel { font-weight: 700; }
+      @media (max-width: 700px) {
+        .brain-table, .brain-table tbody, .brain-table tr, .brain-table td { display: block; width: 100%; }
+        .brain-table thead { display: none; }
+        .brain-table tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+        .brain-table td { border-bottom: none; padding: 5px 16px; }
+        .brain-table td::before { content: attr(data-label); display: block; font-size: 12px; color: var(--ink-faint); font-weight: 700; letter-spacing: .06em; margin-bottom: 2px; }
+        .brain-table td:first-child { font-size: 16.5px; padding-top: 10px; }
+        .brain-table td:first-child::before { display: none; }
+      }
+
+      /* ---------- Verdict table ---------- */
+      .verdict-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+      .verdict-table td { padding: 13px 16px; border: 1px solid var(--line); background: var(--surface); font-size: 15px; vertical-align: top; }
+      .verdict-table td.v { width: 92px; text-align: center; font-weight: 900; font-family: "Noto Serif SC", serif; white-space: nowrap; }
+      .v-bad { color: var(--neg); }
+      .v-ok { color: var(--pos); }
+      @media (max-width: 560px) {
+        .verdict-table, .verdict-table tbody, .verdict-table tr, .verdict-table td { display: block; width: 100%; }
+        .verdict-table td.v { text-align: left; border-bottom: none; padding-bottom: 0; }
+        .verdict-table tr { margin-bottom: 10px; display: block; }
+      }
+
+      /* ---------- Design principles ---------- */
+      .principles { counter-reset: pr; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+      @media (max-width: 700px) { .principles { grid-template-columns: 1fr; } }
+      .principle { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 8px; }
+      .principle h4 { margin: 0 0 8px; font-size: 16.5px; font-family: "Noto Serif SC", serif; }
+      .principle h4::before {
+        counter-increment: pr; content: counter(pr, decimal-leading-zero);
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--accent);
+        display: block; margin-bottom: 4px; font-weight: 500;
+      }
+      .principle p { font-size: 14.5px; color: var(--ink-soft); }
+
+      /* ---------- Papers ---------- */
+      .paper { border-top: 1px solid var(--line); padding: 16px 0 4px; }
+      .paper:first-of-type { border-top: none; }
+      .paper .p-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+      .paper .p-authors { font-weight: 700; }
+      .paper .p-journal { color: var(--ink-faint); font-size: 14px; }
+      .paper p { font-size: 15px; color: var(--ink-soft); margin: 4px 0 8px; }
+      .paper .p-link { font-size: 13.5px; }
+
+      /* ---------- Caveats ---------- */
+      .caveats { background: var(--rust-soft); border-radius: var(--radius); padding: 20px 22px 8px; margin-top: 16px; }
+      .caveats h3 { margin-top: 0; color: var(--rust); }
+      .caveats li { margin-bottom: 10px; font-size: 15px; }
+
+      .sources { font-size: 13.5px; color: var(--ink-soft); }
+      .sources li { margin-bottom: 6px; word-break: break-all; }
+      footer { margin-top: 60px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 13px; color: var(--ink-faint); }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ================= LEAD ================= -->
+      <div class="lead">
+        <p class="q-label">最新脑科学证据 · 2024–2026</p>
+        <h1>性格与记忆，是什么关系？</h1>
+        <p class="answer">是<strong>双向</strong>的：性格像一个<strong>调节器</strong>，决定哪些经历被注意、被情绪放大、被反复提取；记忆则通过<strong>自我叙事</strong>缓慢地反塑性格。但效应比直觉小得多——单次经历几乎改不动特质，真正起作用的是重复经验的长期累积。而且在大脑里，两者<strong>没有干净的分区</strong>：人格不在某个脑区里，而在脑区之间的连接方式里。</p>
+        <p class="sub">本页整理自 2026 年 12 月 3 日的文献检索，重点引用 2024–2026 年研究，并区分证据强度：<span class="tag tag-established">确立</span> 多队列 / 荟萃 / 重复验证；<span class="tag tag-new">较新</span> 2024–2026 单项研究，待重复；<span class="tag tag-theory">理论 / 争议</span> 模型或证据不一致。</p>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="num">120,640<em> 人</em></div>
+            <div class="cap">最大规模的个体荟萃分析样本（Sutin 等，2023）：9 个纵向数据集、471,821 次记忆评估、最长追踪 26 年——人格与记忆水平的关联在这里最稳健。</div>
+          </div>
+          <div class="stat">
+            <div class="num">0.06</div>
+            <div class="cap">生活事件对人格变化的平均标准化效应（Haehner 等，2026；七个面板、196,256 人）。可靠，但很小，且多数效应在两年后消失。</div>
+          </div>
+          <div class="stat">
+            <div class="num">0<em> 关联</em></div>
+            <div class="cap">1,105 人 HCP 研究（Gray 等，2018）：杏仁核与海马的体积与任何 Big Five 维度都无关联——人格不在脑区的「大小」里。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= 1. PERSONALITY -> MEMORY ================= -->
+      <section id="p2m">
+        <div class="sec-head"><span class="sec-no">01</span><h2>人格如何影响记忆</h2></div>
+        <p class="sec-intro">总体模式在多个大样本中重复出现：<strong>高神经质 → 记忆较差；高开放性、尽责性 → 记忆较好；外向性多为正向；宜人性最弱、最不一致。</strong>点选下面的特质，看它具体怎样改变记忆的编码、情绪色彩与提取方式。</p>
+
+        <div class="trait-picker" role="group" aria-label="选择一个人格特质">
+          <button class="trait-btn" data-trait="neuroticism" aria-pressed="true">神经质</button>
+          <button class="trait-btn" data-trait="openness" aria-pressed="false">开放性</button>
+          <button class="trait-btn" data-trait="conscientiousness" aria-pressed="false">尽责性</button>
+          <button class="trait-btn" data-trait="extraversion" aria-pressed="false">外向性</button>
+          <button class="trait-btn" data-trait="agreeableness" aria-pressed="false">宜人性</button>
+        </div>
+        <div class="trait-panel" id="traitPanel" aria-live="polite"></div>
+
+        <h3>记忆的三个阶段，人格分别在哪里介入</h3>
+        <div class="stages">
+          <div class="stage">
+            <span class="stage-no">STAGE 1</span>
+            <h4>编码：注意与策略</h4>
+            <p>开放性高者更常用心理意象等精细编码策略；尽责性高者编码更有组织。2024 年一项老年研究（n=75）发现，年龄刻板印象威胁会损害意象策略的回忆，而<strong>高开放性能缓冲这种损害</strong>。<span class="tag tag-new">较新 · 小样本</span></p>
+            <p><strong>预测误差</strong>是 2025 年最直接的实验（Kafkas 等）：意外刺激通常提升随后的回忆，但高焦虑、高冒险倾向、低外向、高负性情绪者获益明显减弱——焦虑收窄注意，限制了对意外信息的精细加工。<span class="tag tag-new">较新</span></p>
+            <p>还有<strong>自我参照效应</strong>：与自我相关的材料记得更好，因为特质决定了什么被算作「与我有关」。<span class="tag tag-established">确立</span></p>
+          </div>
+          <div class="stage">
+            <span class="stage-no">STAGE 2</span>
+            <h4>巩固：情绪调制</h4>
+            <p>这是机制上确立最强的一环（McGaugh 调制假说）：情绪唤醒经应激激素激活<strong>基底外侧杏仁核（BLA）</strong>的去甲肾上腺素信号，增强海马依赖记忆的巩固。关键是——<strong>BLA 不是存储部位，它只负责「调制」</strong>海马、尾状核与皮层。<span class="tag tag-established">确立</span></p>
+            <p>人格主要通过唤醒与应激反应进入这一环：高神经质者对负性事件唤醒更强、更久，理论上增强负性记忆巩固；但慢性应激又损害海马——方向相反，净效应取决于强度与时程。<span class="tag tag-theory">理论 · 直接证据少</span></p>
+            <p>「人格 → 睡眠结构 → 记忆巩固」这条链<strong>尚未被证实</strong>：睡眠巩固记忆、人格与睡眠质量相关，各自成立，但中间的因果一环没人测出来过。</p>
+          </div>
+          <div class="stage">
+            <span class="stage-no">STAGE 3</span>
+            <h4>提取：偏向与反刍</h4>
+            <p>Hoehne（2026，N=1,275）：<strong>全部五个特质都与自传体记忆的情绪强度有关</strong>——神经质者回忆正性记忆时正性情绪更低、负性更高；外向性呈相反模式；宜人性、尽责性都与「负性记忆里感受到更多正性情绪」相关（再评价倾向）。<span class="tag tag-new">较新 · 大样本横断面</span></p>
+            <p>经典研究还发现提取策略有性别差异：神经质预测男性负性记忆的占比、女性对负性记忆的反复排练（反刍）。<span class="tag tag-theory">较早 · n=71 待重复</span></p>
+            <p>新兴提醒：三周生态瞬时评估发现，<strong>特质水平的关联不一定推广到状态水平</strong>——特质尽责性与较差工作记忆相关，但「当下尽责状态好」的时刻工作记忆反而更好。<span class="tag tag-new">较新 · 发表状态待核实</span></p>
+          </div>
+        </div>
+
+        <div class="keyline">
+          <p><strong>情景记忆 vs 语义记忆：</strong>人格对<strong>情景记忆</strong>（具体事件）最敏感，语义记忆（事实知识）关联弱得多。自传体记忆内部也分两层：情景细节依赖海马、内侧前额叶与后扣带；「我是什么样的人」这类<strong>个人特质知识</strong>依赖外侧颞叶与 vmPFC——失忆症患者可以丢失自传体事实、却保留对自己性格的认识。也就是说，<strong>「我经历了什么」和「我是谁」在神经上可以分离</strong>，前者易衰减，后者更持久。<span class="tag tag-established">确立的分离证据</span></p>
+        </div>
+      </section>
+
+      <!-- ================= 2. MEMORY -> PERSONALITY ================= -->
+      <section id="m2p">
+        <div class="sec-head"><span class="sec-no">02</span><h2>记忆如何反过来塑造人格</h2></div>
+        <p class="sec-intro">答案是<strong>双向，但不对称</strong>：「记忆 → 人格」方向的因果证据更间接、效应更小。理论上的枢纽是 Conway 的<strong>自我记忆系统（Self-Memory System）</strong>：大脑里有一个「工作自我（working self）」——由当前目标与自我形象构成的控制结构——它决定提取哪些记忆、编码哪些经历；而被提取出来的记忆，又反过来约束「我是谁」。</p>
+
+        <div class="loop" aria-label="双向回路示意">
+          <div class="loop-node"><span class="t">经历</span><span class="d">事件发生</span></div>
+          <span class="loop-arrow">→</span>
+          <div class="loop-node"><span class="t">人格门控的编码</span><span class="d">注意、情绪唤醒、自我相关性</span></div>
+          <span class="loop-arrow">→</span>
+          <div class="loop-node"><span class="t">记忆痕迹</span><span class="d">情景细节，易衰减</span></div>
+          <span class="loop-arrow">→</span>
+          <div class="loop-node"><span class="t">离线巩固</span><span class="d">情绪调制、睡眠重组</span></div>
+          <span class="loop-arrow">→</span>
+          <div class="loop-node"><span class="t">叙事与自我形象</span><span class="d">重复模式被提炼成「我是谁」</span></div>
+        </div>
+        <div class="loop-back"><strong>慢回路：</strong>叙事与自我形象缓慢更新人格（工作自我），更新后的人格再去门控下一次编码。Rathbone &amp; Moulin（2024）用「I am …」任务的大量实验综述证实了这种双向性：工作自我组织记忆提取，记忆提取也调节自我形象的可及性。<span class="tag tag-established">确立的理论</span> <span class="tag tag-new">2024 综述</span></div>
+
+        <h3>但单次事件的效应小得惊人</h3>
+        <p>生活事件研究是「记忆 → 人格」最硬的实证。Haehner 等 2024 年的预注册荟萃分析（44 项研究、121,187 人）确认生活事件能可靠地预测人格变化，工作领域（毕业、第一份工作）的效应强于爱情领域。但 2026 年更大规模的协调分析（七个面板、<strong>196,256 人</strong>）给出了冷静的数字：<strong>平均效应只有 b<sub>std</sub> = 0.06</strong>——新工作预测尽责性与情绪稳定性上升、结婚预测开放性下降，但多数效应是暂时的，<strong>两年后可忽略</strong>。</p>
+        <p>解读：单个事件（即单条记忆）几乎改不动特质。真正起作用的是<strong>重复的、角色化的经验</strong>——长期承担一个新角色、持续一段关系——通过反复的行为、目标与自我叙事，缓慢移动特质。这与「特质是行为、情绪、认知模式的长期统计规律」是一致的。</p>
+
+        <div class="chart-box">
+          <h4>反向的证据：记忆衰退时，「人格」也会变</h4>
+          <p class="chart-note">痴呆进程中人格变化的标准化效应量（SMD）范围——Terracciano 等（2025）系统综述与荟萃分析。临床前阶段变化微小且不一致，随病程加重而显著。这提示：记忆 / 认知底层的退化本身就能「造成」人格测量上的变化。</p>
+          <svg viewBox="0 0 760 218" role="img" aria-label="痴呆各阶段人格变化效应量条形图">
+            <!-- axis -->
+            <line x1="230" y1="16" x2="230" y2="176" stroke="var(--line)" stroke-width="1"/>
+            <line x1="230" y1="176" x2="710" y2="176" stroke="var(--line)" stroke-width="1"/>
+            <!-- gridlines: 0.4 per 160px => 0.0@230, 0.4@390, 0.8@550, 1.2@710 -->
+            <line x1="390" y1="16" x2="390" y2="176" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="550" y1="16" x2="550" y2="176" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
+            <text x="230" y="196" font-size="12" fill="var(--ink-faint)" text-anchor="middle">0</text>
+            <text x="390" y="196" font-size="12" fill="var(--ink-faint)" text-anchor="middle">0.4</text>
+            <text x="550" y="196" font-size="12" fill="var(--ink-faint)" text-anchor="middle">0.8</text>
+            <text x="710" y="196" font-size="12" fill="var(--ink-faint)" text-anchor="middle">1.2 SMD</text>
+            <!-- row labels -->
+            <text x="218" y="52" font-size="14" fill="var(--ink)" text-anchor="end">临床前 / 过渡期（自评）</text>
+            <text x="218" y="102" font-size="14" fill="var(--ink)" text-anchor="end">临床期（自评）</text>
+            <text x="218" y="152" font-size="14" fill="var(--ink)" text-anchor="end">痴呆期 · 神经质（知情者评价）</text>
+            <!-- bars: scale 400px per 1.0 SMD -->
+            <rect x="230" y="38" width="80" height="24" rx="4" fill="var(--accent)" opacity="0.45"/>
+            <text x="320" y="55" font-size="13" fill="var(--ink-soft)">0 – 0.2</text>
+            <rect x="350" y="88" width="80" height="24" rx="4" fill="var(--accent)" opacity="0.7"/>
+            <text x="440" y="105" font-size="13" fill="var(--ink-soft)">0.3 – 0.5</text>
+            <rect x="230" y="138" width="440" height="24" rx="4" fill="var(--neg)" opacity="0.75"/>
+            <text x="680" y="155" font-size="13" fill="var(--ink-soft)">&gt; 1.0</text>
+          </svg>
+          <p class="chart-note" style="margin:10px 0 4px;">样本：前瞻性自评研究 13 项、N=6,895；回顾性知情者评价 26 项、N=1,069（知情者评价中还见外向性与尽责性大幅下降）。</p>
+        </div>
+
+        <h3>提取不是只读：每次回忆都是一次再写入</h3>
+        <p>记忆被提取后会短暂进入不稳定状态（再巩固窗口），新信息可以被整合进去。Lepsius（2026）的理论综合指出：提取是目标导向的重构——与当前自我概念一致的信息被强调，不一致的被抑制、扭曲、重释，或在预测误差足够大时通过图式更新被整合。<span class="tag tag-theory">2026 理论论文 · 非实证</span></p>
+        <p>因果方向上最接近的证据是一项 2025 年随机对照试验（n=58，高焦虑 / 抑郁特质者）：8 次<strong>记忆偏向修正训练（CBM-M）</strong>特异性地降低了应激脆弱性、负性记忆偏向与日间皮质醇，并增强了杏仁核–前内侧眶额皮层的功能连接——提示改变记忆偏向，确实能动到特质相关的症状层面（但测的不是 Big Five 特质本身）。<span class="tag tag-new">较新 · 小样本 RCT</span></p>
+        <div class="keyline">
+          <p><strong>还有一条容易被忽略的路径：行为中介。</strong>人格影响记忆的很大一部分不是「直接写入海马」，而是通过行为选择实现的：四个前瞻性样本（N&gt;16,000）显示，身体活动解释了人格–认知关联的 7%–50%、认知活动解释 14%–45%。Sutin 等（2025）的整合模型更进一步：人格是早年生活因素（社会经济地位、童年逆境、健康）与晚年认知之间的<strong>中介机制</strong>。换言之，人格 → 行为与生理 → 记忆，是和人格 → 注意 / 情绪 → 记忆并行的另一条通道。</p>
+        </div>
+      </section>
+
+      <!-- ================= 3. BRAIN SYSTEMS ================= -->
+      <section id="brain">
+        <div class="sec-head"><span class="sec-no">03</span><h2>大脑里：共享底物，没有干净分界</h2></div>
+        <p class="sec-intro">海马、杏仁核、前额叶、默认模式网络在人格与记忆中都会出现——但<strong>分工不同</strong>。海马负责情景绑定，杏仁核负责情绪显著性的调制，vmPFC 是自我–情绪–记忆的整合枢纽。2024–2026 年最关键的新认识是：人格差异体现在<strong>连接</strong>，而不是某个脑区的激活强度或体积。</p>
+
+        <table class="brain-table">
+          <thead>
+            <tr><th>结构 / 网络</th><th>在记忆中</th><th>在人格中</th><th>关系</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>海马</td>
+              <td data-label="在记忆中">情景记忆编码、模式分离（区分相似事件）与模式完成、巩固、时间–情境绑定</td>
+              <td data-label="在人格中">情境学习、给情绪体验打时间戳；神经质者杏仁核–海马连接增强，负性情绪易泛化</td>
+              <td data-label="关系"><span class="rel">共享，分工不同</span>：记忆靠绑定，人格靠连接强度与调制</td>
+            </tr>
+            <tr>
+              <td>杏仁核（BLA）</td>
+              <td data-label="在记忆中">情绪显著性调制巩固；<strong>不是存储部位</strong></td>
+              <td data-label="在人格中">威胁检测、情绪反应性；神经质的核心结构之一</td>
+              <td data-label="关系"><span class="rel">共享调制器</span>：同一个 BLA 既增强情绪记忆巩固，也放大负性情绪反应</td>
+            </tr>
+            <tr>
+              <td>vmPFC / mPFC</td>
+              <td data-label="在记忆中">图式记忆、自我参照记忆、提取时的整合；个人特质知识</td>
+              <td data-label="在人格中">自我概念、情绪意义生成、价值评估</td>
+              <td data-label="关系"><span class="rel">重叠最深的枢纽</span>：连接概念系统与脑干情绪系统（Roy 等，2012）</td>
+            </tr>
+            <tr>
+              <td>dlPFC</td>
+              <td data-label="在记忆中">工作记忆、提取控制、策略性检索</td>
+              <td data-label="在人格中">情绪调节、认知控制；神经质者杏仁核–dlPFC 连接增强</td>
+              <td data-label="关系"><span class="rel">共享控制系统</span>：人格差异在连接，不在激活</td>
+            </tr>
+            <tr>
+              <td>默认模式网络 DMN</td>
+              <td data-label="在记忆中">自传体回忆、未来设想、心智游移</td>
+              <td data-label="在人格中">自我参照、社会认知、内省</td>
+              <td data-label="关系"><span class="rel">高度重叠</span>：自传体记忆与自我加工共用同一网络，内部再分子网络</td>
+            </tr>
+            <tr>
+              <td>纹状体 / 多巴胺</td>
+              <td data-label="在记忆中">奖赏预测误差、新奇 / 意外事件的编码增强</td>
+              <td data-label="在人格中">外向性的多巴胺假说：奖赏敏感性、趋近动机</td>
+              <td data-label="关系"><span class="rel">理论重叠，证据混合</span>：奖赏反应证据较好，基因 / 结构证据不一致</td>
+            </tr>
+            <tr>
+              <td>脑岛 / 前扣带</td>
+              <td data-label="在记忆中">显著性检测、情绪体验</td>
+              <td data-label="在人格中">神经质者杏仁核与前脑岛、背侧扣带耦合增强</td>
+              <td data-label="关系"><span class="rel">共享显著性系统</span></td>
+            </tr>
+            <tr>
+              <td>内嗅皮层 / 外侧颞叶</td>
+              <td data-label="在记忆中">情景记忆的输入通道、空间–情境信息；语义自传体知识</td>
+              <td data-label="在人格中">较少直接关联</td>
+              <td data-label="关系"><span class="rel">相对记忆特异</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>连接 &gt; 激活 &gt; 体积：两项关键证据</h3>
+        <ul class="tight">
+          <li><strong>Meiering 等（2026，<em>NeuroImage</em>）</strong>：N=115 健康成人，负性面孔分类 fMRI。神经质与杏仁核或海马的<strong>局部活动强度无关</strong>，但高神经质与<strong>杏仁核–海马、杏仁核–dlPFC 的功能连接增强</strong>有关，杏仁核与前脑岛、背侧扣带的耦合也更强。作者结论：神经质是<strong>网络水平现象</strong>。<span class="tag tag-new">最新 · 横断面、单任务</span></li>
+          <li><strong>Gray 等（2018，HCP N=1,105）</strong>：杏仁核与海马灰质体积（含 CA2/3、齿状回等亚区）与<strong>任何</strong> Big Five 维度都无关联——尽管此前有小样本阳性报告。这是必须认真对待的<strong>阴性结果</strong>。<span class="tag tag-established">大样本阴性结果</span></li>
+        </ul>
+        <p>综合解读：人格不在「某个脑区有多大、多亮」，而在<strong>脑区之间如何耦合、在什么情境下耦合</strong>。</p>
+
+        <h3>但也别把重叠夸大成「同一个东西」</h3>
+        <ul class="tight">
+          <li><strong>特质知识 vs 自传体事实可分离</strong>：失忆症患者能保留「我是什么样的人」、却丢失具体经历——自我感可以在严重情景记忆丧失后存活，但没有时间延展的自我不能。</li>
+          <li><strong>「记忆」本身就是多系统</strong>：程序性记忆（技能、习惯）不依赖海马；情绪记忆可在海马损伤后存活——如 Clive Wearing 的情景记忆每约 30 秒重置，钢琴技能与对妻子的情感依恋却保留。</li>
+          <li><strong>DeYoung 的控制论 Big Five 理论</strong>（外向性 = 奖赏敏感性、神经质 = 威胁敏感性、尽责性 = 目标维持）是有用的计算框架，但其神经映射仍是理论性的，不应当作工程事实引用。<span class="tag tag-theory">理论</span></li>
+        </ul>
+      </section>
+
+      <!-- ================= 4. MINDWEAVE ================= -->
+      <section id="mindweave">
+        <div class="sec-head"><span class="sec-no">04</span><h2>对 MindWeave 的启示：模块分离站得住吗？</h2></div>
+        <p class="sec-intro">直接回答：把「海马 = 记忆模块、杏仁核 = 人格模块」当作严格的神经科学映射，<strong>站不住脚</strong>；但作为工程抽象可以保留——前提是把两者之间的双向交互、情绪加权、重构性提取和缓慢的人格更新都建模出来。以下判断是基于上述证据的<strong>设计推断</strong>，不是实证结论：目前没有直接针对「AI 人格–记忆模块分离」的神经科学论文。</p>
+
+        <table class="verdict-table">
+          <tbody>
+            <tr>
+              <td class="v v-bad">✕ 错误</td>
+              <td>「海马模块存记忆、杏仁核模块存人格，两者独立。」杏仁核既不存人格也不存记忆，它调制巩固；海马也参与情绪时间戳与人格相关的连接；人格更多体现在连接强度，而非某个模块内部。</td>
+            </tr>
+            <tr>
+              <td class="v v-ok">✓ 可行</td>
+              <td>「记忆模块与人格 / 情绪模块分离，但通过显式接口交互。」类似把「存储」与「检索策略」分开：存储可以模块化，但权重、偏向与更新规则不能只放在一侧——接口必须足够丰富（见下方 8 条）。</td>
+            </tr>
+            <tr>
+              <td class="v v-bad">✕ 错误</td>
+              <td>「人格是静态画像，记忆是追加式日志。」人格会随重复经验缓慢移动；记忆每次提取都被当前人格重构。两者都需要版本化与时间衰减。</td>
+            </tr>
+            <tr>
+              <td class="v v-bad">✕ 过度简化</td>
+              <td>「情绪只是给记忆打个分数。」情绪同时作用于注意（编码）、巩固强度（BLA 调制）、提取偏向（心境一致性）与再巩固（重写）——要在三个阶段分别建模。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>设计上应该做对的 8 件事</h3>
+        <div class="principles">
+          <div class="principle">
+            <h4>人格 = 连接权重 + 门控，不是模块内容</h4>
+            <p>借鉴「连接 &gt; 激活 &gt; 体积」：人格参数应作用于模块之间的<strong>权重</strong>——情绪显著性门控、预测误差的精度加权、新奇性的探索权重——而不是只存在于一个人格模块的向量里。而且人格效应是<strong>情境依赖的函数</strong>：同一个人格在不同情境下对记忆的影响方向可能相反（Kafkas 2025：低外向者在意外事件中获益反而更少）。</p>
+          </div>
+          <div class="principle">
+            <h4>编码、巩固、提取三阶段分开参数化</h4>
+            <p>编码看注意、精细化与自我相关性；巩固看情绪唤醒 × 时间窗口（高唤醒事件巩固优先级更高，但细节准确性不一定更高）；提取看心境一致性、反刍倾向与重评 / 抑制策略。不要用单一「情绪分数」贯穿三阶段。</p>
+          </div>
+          <div class="principle">
+            <h4>双向回路要分快慢两个时间常数</h4>
+            <p><strong>快回路</strong>：单次提取即影响当下状态与下一次提取偏向。<strong>慢回路</strong>：重复模式经语义化提炼后才微调特质，时间常数以周 / 月计，单次效应参照真人数据约 0.06 量级。不要让一次对话改写人格向量，也不要让人格永远不变。</p>
+          </div>
+          <div class="principle">
+            <h4>三层记忆，更新速度不同</h4>
+            <p>对应 Conway 的层级：<strong>事件细节</strong>（衰减快、易被重构）→ <strong>一般事件 / 主题</strong>（中速）→ <strong>自我知识 / 特质陈述</strong>（最慢、最持久）。「自我画像」应主要由语义层驱动，而不是由最近几条情景记忆直接拼成；语义层只在多条证据汇聚时才更新。</p>
+          </div>
+          <div class="principle">
+            <h4>检索是重构，不是回放</h4>
+            <p>每次提取都按当前目标、自我形象与情绪状态重构。实现上：原始事件存<strong>不可变日志</strong>，检索时生成带人格偏向的「当前版本」，并把<strong>偏向量显式记录</strong>下来——否则自我一致性漂移会无限累积，记忆会慢慢变成人格想听的样子。</p>
+          </div>
+          <div class="principle">
+            <h4>用对类比：四个功能角色，而非两个脑区</h4>
+            <p>海马 ≈ 情景绑定 + 模式分离 / 完成 + 时间–情境索引；杏仁核 ≈ 情绪显著性评分器 + 巩固调制器；vmPFC / DMN ≈ 自我–图式整合器（把记忆、情绪与自我叙事拼成连贯故事）；纹状体 / 多巴胺 ≈ 奖赏预测误差与探索驱动。若只做两个模块，至少要让「人格」同时向编码、巩固、提取三处输出门控信号。</p>
+          </div>
+          <div class="principle">
+            <h4>给「预测误差 / 惊讶」留显式通道</h4>
+            <p>计算事件与现有自我模型 / 世界模型的失配度：高失配事件应获得更高的编码优先级与更丰富的关联存储；但获益受人格调节——高焦虑时注意收窄，高失配事件的编码反而可能受损。这是一个可以直接落地的设计参数。</p>
+          </div>
+          <div class="principle">
+            <h4>保留遗忘与抑制</h4>
+            <p>与自我不一致的记忆在人脑中会被抑制、扭曲或重释。AI 需要对应机制：并非所有记忆都应同等可及，有些应随时间淡出、有些应被主动降权。否则「人格」会被陈旧的负性记忆锁死——那正是高神经质的反刍模式。</p>
+          </div>
+        </div>
+
+        <h3>容易踩的坑</h3>
+        <ul class="tight">
+          <li><strong>静态人格向量 + 追加式记忆日志</strong>：同时违反双向性与重构性，长期必然导致人格与记忆脱节。</li>
+          <li><strong>情绪 = 单一标量</strong>：至少应分效价（valence）、唤醒（arousal）、自我相关性三维；负性高唤醒与正性高唤醒对记忆的影响并不相同。</li>
+          <li><strong>用「大小」隐喻人格强度</strong>：Gray（2018）的阴性结果提醒——向量维度或记忆条数不代表人格。</li>
+          <li><strong>把相关当因果</strong>：人格–记忆的大部分证据是相关 / 纵向预测。设计中的因果箭头应标注为「假设待验证」，并用 A/B 观察（如改变提取偏向后用户反馈的变化）来校准。</li>
+          <li><strong>混淆「人格变了」与「底层退化了」</strong>：痴呆研究显示记忆 / 认知衰退本身会造成人格测量变化。若记忆模块退化，表现出的「人格」也会变——排查问题时先分清是哪一层。</li>
+        </ul>
+      </section>
+
+      <!-- ================= 5. PAPERS ================= -->
+      <section id="papers">
+        <div class="sec-head"><span class="sec-no">05</span><h2>关键文献（2024–2026）</h2></div>
+        <p class="sec-intro">按重要性与时间排列；标注了样本量与主要限定条件。链接为论文原文或 PubMed / PMC 页面。</p>
+
+        <div class="paper">
+          <div class="p-head"><span class="p-authors">Meiering, Weigner, Grimm &amp; Enge（2026）</span><span class="p-journal">NeuroImage 325:121655（2025-12-16 在线）</span><span class="tag tag-new">较新</span></div>
+          <p>神经质与杏仁核局部活动无关，与杏仁核–海马、杏仁核–dlPFC 功能连接增强有关——神经质是网络水平现象。N=115，横断面、单任务。</p>
+          <a class="p-link" href="https://pubmed.ncbi.nlm.nih.gov/41412407/">pubmed.ncbi.nlm.nih.gov/41412407</a>
+        </div>
+        <div class="paper">
+          <div class="p-head"><span class="p-authors">Hoehne（2026）</span><span class="p-journal">Scandinavian Journal of Psychology 67(2):413–425（2025-10-30 在线）</span><span class="tag tag-new">较新</span></div>
+          <p>N=1,275：所有 Big Five 特质都与自传体记忆的情绪强度有关；神经质 → 正性更低 / 负性更高，外向性呈相反模式。大样本横断面。</p>
+          <a class="p-link" href="https://pubmed.ncbi.nlm.nih.gov/41165075/">pubmed.ncbi.nlm.nih.gov/41165075</a>
+        </div>
+        <div class="paper">
+          <div class="p-head"><span class="p-authors">Kafkas, Westerman, Cleto, Sabaityte &amp; Sergi（2025）</span><span class="p-journal">Frontiers in Psychology 16:1652428</span><span class="tag tag-new">较新</span></div>
+          <p>意外事件提升回忆，但低外向 / 高负性情绪、高焦虑 / 高冒险倾向都削弱这一获益——方向与「外向者更爱新奇」的先验假设相反。行为实验、无脑成像、年轻学生样本、短延迟识别。</p>
+          <a class="p-link" href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1652428/full">frontiersin.org — 全文</a>
+        </div>
+        <div class="paper">
+          <div class="p-head"><span class="p-authors">Stephan, Sutin, Mõttus 等（2025）</span><span class="p-journal">Journal of Psychiatric Research 183:52–60</span><span class="tag tag-established">大样本重复</span></div>
+          <p>五队列 N&gt;28,000（32–104 岁）：关联细到条目（nuances）层面——神经质的「紧张 / 担忧」、尽责性的「有条理 / 尽责」、外向性的「活跃」、开放性的「聪明」分别与记忆表现相关；宜人性条目作用较弱。</p>
+          <a class="p-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12320218/">pmc.ncbi.nlm.nih.gov — 全文</a>
+        </div>
+        <div class="paper">
+          <div class="p-head"><span class="p-authors">Haehner, Kramer, Wright &amp; Bleidorn（2026）</span><span class="p-journal">European Journal of Personality 40(2):391–412</span><span class="tag tag-new">最新 · 最强设计</span></div>
+          <p>七面板协调分析 N=196,256：生活事件对人格的平均效应仅 b<sub>std</sub>=0.06，多数两年后消失。「事件改写人格」的说法在这里被数字约束住了。</p>
+          <a class="p-link" href="https://midus.wisc.edu/wp-content/uploads/2024/04/3088.pdf">midus.wisc.edu — PDF</a>
+        </div>
+        <div class="paper">
+          <div class="p-head"><span class="p-authors">Haehner, Bleidorn 等（2024）</span><span class="p-journal">European Journal of Personality 38(3):544–568</span><span class="tag tag-new">较新</span></div>
+          <p>预注册荟萃分析：44 项研究、89 个样本、121,187 人。生活事件对人格变化有可靠但小的效应；工作领域强于爱情领域；新恋情、结婚、离婚效应最强。</p>
+          <a class="p-link" href="https://boris-portal.unibe.ch/server/api/core/bitstreams/55e3968d-4e71-4a03-a88a-219f08576fe3/content">boris-portal.unibe.ch — 全文</a>
+        </div>
+        <div class="paper">
+          <div class="p-head"><span class="p-authors">Terracciano, Luchetti 等（2025）</span><span class="p-journal">Ageing Research Reviews 112:102852</span><span class="tag tag-new">较新</span></div>
+          <p>痴呆各阶段人格变化的系统综述与荟萃：临床前微小（SMD 0–0.2）、临床期明显（0.3–0.5）；知情者评价中神经质上升、外向性与尽责性下降可达 &gt;1 SMD。</p>
+          <a class="p-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12358811/">pmc.ncbi.nlm.nih.gov — 全文</a>
+        </div>
+        <div class="paper">
+          <div class="p-head"><span class="p-authors">Rathbone &amp; Moulin（2024）</span><span class="p-journal">Memory 32(6):803–818</span><span class="tag tag-established">理论框架</span></div>
+          <p>「I am …」任务综述：工作自我组织记忆提取，记忆提取反过来调节自我形象的可及性——Conway 自我记忆系统的双向关系得到系统回顾支持。</p>
+          <a class="p-link" href="https://www.tandfonline.com/doi/full/10.1080/09658211.2024.2382285">tandfonline.com — DOI 10.1080/09658211.2024.2382285</a>
+        </div>
+        <div class="paper">
+          <div class="p-head"><span class="p-authors">Sutin, Luchetti, Stephan &amp; Terracciano（2025）</span><span class="p-journal">Current Opinion in Psychology 65:102051</span><span class="tag tag-new">综述</span></div>
+          <p>整合模型：人格（尤其神经质与尽责性）是早年生活因素与晚年认知之间的中介机制——人格对记忆的影响有相当部分经由生活路径实现。</p>
+          <a class="p-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12404334/">pmc.ncbi.nlm.nih.gov — 全文</a>
+        </div>
+        <div class="paper">
+          <div class="p-head"><span class="p-authors">Stephan, Sutin 等（2024）</span><span class="p-journal">Journal of the American Medical Directors Association 25(10):105175</span><span class="tag tag-new">较新</span></div>
+          <p>MCI 老年人 N=1,608：低神经质、高开放性 / 尽责性者更可能逆转回正常认知、更少进展为痴呆。</p>
+          <a class="p-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11486594/">pmc.ncbi.nlm.nih.gov — 全文</a>
+        </div>
+        <div class="paper">
+          <div class="p-head"><span class="p-authors">Lepsius（2026）</span><span class="p-journal">New Ideas in Psychology 80:101221</span><span class="tag tag-theory">理论 · 非实证</span></div>
+          <p>《大脑编辑过去》：记忆提取是目标导向的重构，受图式一致性驱动；候选神经特征包括后海马–mPFC 整合、杏仁核–海马编码、外侧 PFC 控制。引用时勿当作实验结果。</p>
+          <a class="p-link" href="https://www.sciencedirect.com/science/article/abs/pii/S0732118X25000777">sciencedirect.com — 摘要</a>
+        </div>
+        <div class="paper">
+          <div class="p-head"><span class="p-authors">记忆偏向修正 RCT（2025）</span><span class="p-journal">Psychological Medicine 55:e386</span><span class="tag tag-new">较新 · 小样本 RCT</span></div>
+          <p>n=58 高焦虑 / 抑郁特质者：CBM-M 训练降低应激脆弱性与负性记忆偏向、降低日间皮质醇，增强杏仁核–前内侧眶额连接。支持「记忆 → 情绪特质」方向的因果可能，但非 Big Five 特质本身。</p>
+          <a class="p-link" href="https://resolve.cambridge.org/core/search?filters[keywords]=autobiographical%20memory">cambridge.org — 检索页</a>
+        </div>
+
+        <h3>奠基性文献（本页的理论支柱）</h3>
+        <ul class="tight">
+          <li><strong>Sutin 等（2023）</strong>，<em>Journal of Gerontology B</em> 78(3)：120,640 人个体荟萃——人格与记忆水平关联的基准证据。<a href="https://psycnet.apa.org/record/2023-54841-004">psycnet.apa.org</a></li>
+          <li><strong>Conway（2005）/ Conway &amp; Pleydell-Pearce（2000）</strong>：自我记忆系统与「工作自我」。</li>
+          <li><strong>McGaugh（2004, 2015）</strong>：情绪调制巩固假说；杏仁核–海马相互作用综述见 <a href="https://pubmed.ncbi.nlm.nih.gov/34302951/">PubMed 34302951</a>。</li>
+          <li><strong>Roy, Shohamy &amp; Wager（2012）</strong>，<em>Trends in Cognitive Sciences</em>：vmPFC 作为情绪意义枢纽。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3318966/">PMC 全文</a></li>
+          <li><strong>Gray 等（2018）</strong>，<em>PLoS One</em>：HCP N=1,105 阴性结果——体积与人格无关。<a href="https://pubmed.ncbi.nlm.nih.gov/30235257/">PubMed 30235257</a></li>
+        </ul>
+      </section>
+
+      <!-- ================= 6. CAVEATS ================= -->
+      <section id="caveats">
+        <div class="sec-head"><span class="sec-no">06</span><h2>证据还薄的地方</h2></div>
+        <div class="caveats">
+          <h3>引用这些结论时，请带上这些限定</h3>
+          <ul>
+            <li><strong>「人格 → 睡眠 → 记忆巩固」因果链未证实。</strong>睡眠巩固记忆（确立）、人格与睡眠质量相关（确立），但没有研究直接证明人格通过改变睡眠结构来改变记忆巩固。</li>
+            <li><strong>人格的神经化学映射证据混合。</strong>多巴胺 → 外向性、5-HT → 神经质等说法，基因 / 结构证据不一致（Wacker &amp; Smillie, 2015），不能当作工程事实。</li>
+            <li><strong>特质水平 ≠ 状态水平。</strong>三周 EMA 研究（N=183）发现两者方向甚至可以相反；该研究发表状态未完全核实，样本小，需重复。</li>
+            <li><strong>单次记忆改写人格：无直接证据。</strong>生活事件荟萃的平均效应约 0.06 且多为暂时性——「某次经历 / 对话改变了人格」没有神经科学支持。</li>
+            <li><strong>2025–2026 年多项发现是单样本、单任务、横断面。</strong>Kafkas（2025）为年轻学生、短延迟、无脑成像；Meiering（2026）为横断面单任务；Hoehne（2026）为横断面自评。均需独立重复。</li>
+            <li><strong>文化与年龄普适性有限。</strong>大样本主要来自欧美中老年队列（HRS、ELSA、MIDUS 等）；27 国 SHARE 研究显示人格–记忆关联受国家 GDP 等宏观因素调节，跨文化推广需谨慎。</li>
+            <li><strong>第 04 节是设计推断。</strong>未检索到直接针对「AI 人格–记忆模块分离」的神经科学论文；那部分是把上述证据映射到工程问题的推论，不是实证结论。</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        <p>资料来源：2026 年 12 月 3 日的文献检索综述（重点覆盖 2024–2026 年研究）。文中未逐页核对全文的条目以检索索引摘要为准；主要结论的核实方式见各文献链接。第 04 节为面向 MindWeave（织念）项目的设计推断。</p>
+      </footer>
+    </main>
+
+    <script>
+      var TRAITS = {
+        neuroticism: {
+          name: "神经质", en: "NEUROTICISM",
+          verdict: '<span class="dir-neg">记忆较差</span>，且随时间下降更快',
+          overall: "五个特质里与记忆的负向关联最稳健：水平更低，且在有 3 次以上测量的样本中与更快的记忆下降相关。条目层面看，主要是「紧张 / 担忧」在起作用（Stephan 等，2025，五队列 N&gt;28,000）。",
+          emotion: "负性情绪强度更高、正性更低；负性记忆占比高（男性）或反复反刍（女性）；对意外事件的记忆获益减弱（Kafkas 2025）。",
+          mech: "神经质不在杏仁核「更活跃」，而在连接：杏仁核–海马、杏仁核–dlPFC 功能连接增强（Meiering 2026），可能让负性情绪持续并泛化。唤醒更强本应增强负性记忆巩固，但慢性应激又损害海马——净效应取决于强度与时程。",
+          evidence: '<span class="tag tag-established">确立</span> 水平关联（120,640 人荟萃）&nbsp;<span class="tag tag-new">较新</span> 斜率与连接证据'
+        },
+        openness: {
+          name: "开放性", en: "OPENNESS",
+          verdict: '<span class="dir-pos">记忆较好</span>，跨年龄最一致的正向预测因子',
+          overall: "在青年、中年、老年三组中都与情景记忆正相关，是跨年龄最一致的正向预测因子。条目层面，「聪明」条目与更好记忆相关。",
+          emotion: "正性自传体记忆的正性情绪更强（Hoehne 2026）。",
+          mech: "更倾向使用心理意象等需要认知资源的精细编码策略。2024 年老年研究（n=75）显示：高开放性能缓冲年龄刻板印象威胁对意象策略记忆的损害——威胁只伤到低开放性者。",
+          evidence: '<span class="tag tag-established">确立</span> 跨年龄横断面 + 荟萃 &nbsp;<span class="tag tag-new">较新</span> 刻板印象威胁实验（小样本）'
+        },
+        conscientiousness: {
+          name: "尽责性", en: "CONSCIENTIOUSNESS",
+          verdict: '<span class="dir-pos">记忆较好</span>，且与更好的认知转归相关',
+          overall: "主要通过「有条理 / 尽责」条目起作用。临床上：MCI 老年人中高尽责性者更可能逆转回正常认知、更少进展为痴呆（Stephan 等，2024，N=1,608）；低尽责性与更快的记忆下降相关。",
+          emotion: "回忆负性记忆时正性情绪强度更高（Hoehne 2026）——可能是再评价（reappraisal）倾向的表现。",
+          mech: "编码更有组织、更系统；且很大一部分效应经由行为通道实现：身体与认知活动部分中介了人格–认知关联（四样本 N&gt;16,000）。注意一个反差：三周 EMA 研究中，特质尽责性与较差工作记忆相关，但状态尽责性好时工作记忆更好——特质 ≠ 状态。",
+          evidence: '<span class="tag tag-established">确立</span> 水平与临床转归 &nbsp;<span class="tag tag-new">较新</span> 状态水平证据（待核实）'
+        },
+        extraversion: {
+          name: "外向性", en: "EXTRAVERSION",
+          verdict: '<span class="dir-pos">多为更好</span>，但有反直觉的例外',
+          overall: "多为正向，年轻 / 中年更明显；条目层面「活跃」最相关。荟萃中与记忆水平的正向关联成立，但与变化斜率无关。",
+          emotion: "正性记忆更多、正性情绪更强（Hoehne 2026；Dolcos 等）；外向性预测男女的正性自传体记忆回忆。",
+          mech: "反直觉发现在这里：Kafkas（2025）发现，意外事件带来的回忆优势会被<b>低</b>外向性削弱——这与「外向者更爱新奇、理应获益更多」的先验假设正好相反，作者亦承认该领域直接证据稀缺。另一条机制假说涉及多巴胺奖赏系统（奖赏预测误差增强新奇事件编码），但基因 / 结构证据混合，只有奖赏反应与药物反应证据较有希望。",
+          evidence: '<span class="tag tag-established">确立但有异质性</span> &nbsp;<span class="tag tag-theory">理论</span> 多巴胺映射'
+        },
+        agreeableness: {
+          name: "宜人性", en: "AGREEABLENESS",
+          verdict: '<span class="dir-mix">最弱、最不一致</span>的关联',
+          overall: "与整体记忆表现的关联在五个特质中最弱：荟萃的水平关联为正，但中老年横断面样本中有时呈负相关，条目层面的作用也较弱。",
+          emotion: "回忆负性记忆时负性情绪更低、正性情绪更高（Hoehne 2026）——情绪色彩上的关联比记忆成绩上的关联更清楚。",
+          mech: "目前没有成形的机制解释；可能与社会性注意与情绪调节风格有关，但直接证据稀缺。",
+          evidence: '<span class="tag tag-theory">薄弱 / 不一致</span> 不宜据此做强结论'
+        }
+      };
+
+      var panel = document.getElementById("traitPanel");
+      function renderTrait(key) {
+        var t = TRAITS[key];
+        panel.innerHTML =
+          '<h3>' + t.name + '<span class="en">' + t.en + '</span></h3>' +
+          '<p class="verdict-line">' + t.verdict + '</p>' +
+          '<div class="trait-grid">' +
+            '<div><h4>总体与情景记忆</h4><p>' + t.overall + '</p></div>' +
+            '<div><h4>情绪 / 自传体记忆</h4><p>' + t.emotion + '</p></div>' +
+            '<div><h4>机制线索</h4><p>' + t.mech + '</p></div>' +
+            '<div><h4>证据强度</h4><p>' + t.evidence + '</p></div>' +
+          '</div>';
+      }
+      var buttons = document.querySelectorAll(".trait-btn");
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          buttons.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+          btn.setAttribute("aria-pressed", "true");
+          renderTrait(btn.getAttribute("data-trait"));
+        });
+      });
+      renderTrait("neuroticism");
+    </script>
+  </body>
+</html>
