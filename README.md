@@ -57,6 +57,11 @@ MindWeave 不是一整套大模型，而是一个**外挂插件**。
 - 数据主权与本地化：隐私数据不出设备
 - 换底座不认人：与模型无关的潜在表示 + 极小映射层
 
+## 人脑研究
+
+- [性格与记忆的脑科学（研究报告）](docs/research/personality-memory-neuroscience.md) / [网页版](docs/research/personality-memory-neuroscience.html)
+- [MindWeave 理论基础：双时间尺度、CLS 与睡眠巩固（研究报告）](docs/research/mindweave-theory-cls-sleep.md) / [网页版](docs/research/mindweave-theory-cls-sleep.html)
+
 ## 状态
 
 - 2026-12-03：项目立项，理论基础打好，规划 v2 完成
